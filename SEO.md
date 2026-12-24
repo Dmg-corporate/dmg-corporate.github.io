@@ -1,0 +1,57 @@
+# SEO de DMG Corporate
+
+État au 24 décembre 2026. Le site n'est pas en ligne : rien n'est encore visible sur Google.
+
+## Contrôler le site
+
+```powershell
+npm run build
+```
+
+```powershell
+npm run seo
+```
+
+`scripts/check-seo.ts` lit chaque page construite et signale tout ce qui manque. Dernier résultat : 38 pages, 328 images, 722 liens internes, aucun problème.
+
+## Ce qui est en place
+
+| Élément | État |
+| --- | --- |
+| Titre et description propres à chaque page | Vérifié |
+| Un seul grand titre (h1), sous-titres dans l'ordre | Vérifié |
+| Texte alternatif et dimensions des images | Vérifié |
+| Adresse officielle (canonical) et versions français / anglais (hreflang) | Vérifié |
+| Aperçu lors d'un partage (Open Graph, Twitter) | Vérifié |
+| Données structurées : organisation, fondateur, fil d'Ariane, articles | Présentes et lisibles |
+| Liens et ancres internes | Aucun lien cassé |
+| Plan du site : 32 pages, `robots.txt` ouvert | Vérifié |
+| GEO, pour les moteurs d'IA : `llms.txt`, définitions claires, sources citées | En place |
+
+Les six pages de catégorie des actualités restent hors de Google (`noindex`) tant qu'elles contiennent peu d'articles.
+
+## Mots visés
+
+- **DMG Corporate** : le nom, objectif principal.
+- **Société d'investissement** : terme employé sur tout le site.
+- **Holding** : seulement dans l'article « Qu'est-ce qu'une holding ? ».
+- **BRVM, bourse UEMOA, économie 2027** : articles d'actualité.
+
+Aucun volume de recherche n'a été mesuré.
+
+## À faire à la mise en ligne
+
+1. Mettre le vrai nom de domaine dans `src/utils/domain.ts`. Les adresses actuelles sont provisoires.
+2. Compléter les mentions légales et le contact.
+3. Déclarer le site dans Google Search Console et Bing Webmaster Tools, puis envoyer le plan du site.
+4. Tester en ligne : PageSpeed Insights (vitesse), test des résultats enrichis de Google, aperçu de partage LinkedIn.
+5. Relier le site depuis le portfolio et LinkedIn.
+
+## Revue de presse
+
+```powershell
+npm run press
+```
+
+La commande récupère les derniers titres. Ensuite, réécrire le résumé dans `src/data/press-summary.ts` : il disparaît du site s'il a plus de 14 jours d'écart avec les titres.
+On n'affiche que le titre, la source, la date et le lien. Financial Afrik interdit la reproduction de ses contenus ; les conditions de TechCabal n'ont pas pu être lues.
