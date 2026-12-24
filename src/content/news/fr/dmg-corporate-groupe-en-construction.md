@@ -10,11 +10,11 @@ image: ../../../assets/photos/poignee-de-main.jpg
 imageAlt: "Deux hommes en costume se serrent la main dans un bureau"
 ---
 
-DMG Corporate est une holding d'investissement en cours de création. Nous mettons en place un groupe qui réunit la finance, la technologie et l'utilité sociale.
+DMG Corporate est une société d'investissement en cours de création. Nous mettons en place un groupe qui réunit la finance, la technologie et l'utilité sociale.
 
 ## Investir et s'associer
 
-La holding est au centre du groupe. Elle investit dans des entreprises et des projets, noue des partenariats et prend des participations. [Voir notre approche](/fr/investments/).
+DMG Corporate est au centre du groupe. Elle investit dans des entreprises et des projets, noue des partenariats et prend des participations. [Voir notre approche](/fr/investments/).
 
 ## L'intelligence artificielle et l'automatisation
 

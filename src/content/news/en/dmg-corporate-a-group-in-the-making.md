@@ -10,11 +10,11 @@ image: ../../../assets/photos/poignee-de-main.jpg
 imageAlt: "Two men in suits shaking hands in an office"
 ---
 
-DMG Corporate is an investment holding company being created. We are setting up a group that brings finance, technology and social impact together.
+DMG Corporate is an investment company being created. We are setting up a group that brings finance, technology and social impact together.
 
 ## Investing and partnering
 
-The holding company sits at the centre of the group. It invests in companies and projects, forms partnerships and takes stakes. [See our approach](/en/investments/).
+DMG Corporate sits at the centre of the group. It invests in companies and projects, forms partnerships and takes stakes. [See our approach](/en/investments/).
 
 ## Artificial intelligence and automation
 
