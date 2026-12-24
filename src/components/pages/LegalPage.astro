@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { useTranslations, type Lang } from '../../i18n/utils';
+import { SITE_URL, isPlaceholderDomain } from '../../utils/domain';
+import { address, founder } from '../../utils/site';
 
 interface Props {
   lang: Lang;
@@ -12,21 +14,24 @@ const t = useTranslations(lang);
 
 interface Section { title: string; paragraphs: string[] }
 
-// PROVISOIRE : les passages « [À COMPLÉTER] » / « [TO BE COMPLETED] » attendent une réponse.
+// À revoir quand le formulaire de contact sera actif (données reçues, service utilisé, durée de conservation)
+// et après l'immatriculation (forme juridique, numéro, siège).
 // La société est en cours de création : ne rien écrire qui laisse croire qu'elle est déjà immatriculée.
+const siteAddress = (label: string): string[] => (isPlaceholderDomain ? [] : [`${label}${SITE_URL}`]);
+
 const content: Record<Lang, Record<'legal' | 'privacy', Section[]>> = {
   fr: {
     legal: [
       { title: 'Éditeur du site', paragraphs: [
         'DMG Corporate, société d\'investissement en cours de création. La société n\'est pas encore immatriculée.',
-        'Forme juridique : [À COMPLÉTER]',
-        'Pays et adresse du siège : [À COMPLÉTER]',
-        'Numéro d\'immatriculation : [À COMPLÉTER après la création]',
-        'Responsable de la publication : [À COMPLÉTER]',
+        'La forme juridique et le numéro d\'immatriculation seront publiés ici après la création de la société.',
+        `Adresse : ${address.fr}.`,
+        `Responsable de la publication : ${founder.name}.`,
+        ...siteAddress('Adresse du site : '),
         'Contact : voir la page Contact.',
       ] },
       { title: 'Hébergement', paragraphs: [
-        'Hébergeur : [À COMPLÉTER, GitHub Pages (GitHub, Inc.) est prévu]',
+        'Ce site est hébergé par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.',
       ] },
       { title: 'Propriété intellectuelle', paragraphs: [
         'Les textes, les logos et les images de ce site ne peuvent pas être réutilisés sans autorisation.',
@@ -34,20 +39,20 @@ const content: Record<Lang, Record<'legal' | 'privacy', Section[]>> = {
     ],
     privacy: [
       { title: 'Responsable', paragraphs: [
-        'DMG Corporate, société d\'investissement en cours de création. Personne responsable : [À COMPLÉTER]. Contact : voir la page Contact.',
+        'DMG Corporate, société d\'investissement en cours de création. Personne responsable : ' + founder.name + '. Contact : voir la page Contact.',
       ] },
       { title: 'Données collectées', paragraphs: [
-        'Quand le formulaire de contact sera actif : votre nom, votre adresse e-mail et votre message, uniquement pour répondre à votre demande. Service de formulaire utilisé : [À COMPLÉTER]',
+        'Le formulaire de contact n\'est pas encore actif : ce site ne reçoit et n\'enregistre aucune donnée personnelle par ce moyen. Si vous nous écrivez directement, vos coordonnées et votre message servent uniquement à vous répondre.',
       ] },
       { title: 'Cookies et mesure d\'audience', paragraphs: [
         'Ce site n\'utilise ni cookie, ni outil de mesure d\'audience. Vos choix d\'affichage (mode clair ou sombre, réduction des animations) sont enregistrés dans votre navigateur (stockage local) : ils ne sont jamais envoyés ailleurs.',
         'L\'hébergeur peut enregistrer des journaux techniques (adresse IP, page demandée) pour assurer le service.',
       ] },
       { title: 'Durée de conservation', paragraphs: [
-        'Messages reçus par le formulaire : [À COMPLÉTER]',
+        'Le site lui-même ne conserve aucun message. La durée de conservation sera indiquée ici quand le formulaire sera actif.',
       ] },
       { title: 'Vos droits', paragraphs: [
-        'Vous pouvez demander l\'accès, la rectification ou la suppression de vos données par la page Contact. Loi applicable et autorité de contrôle : [À COMPLÉTER selon le pays]',
+        'Vous pouvez demander l\'accès, la rectification ou la suppression de vos données par la page Contact. La loi applicable est la loi n° 2017-20 portant Code du numérique en République du Bénin. L\'autorité de contrôle est l\'Autorité de protection des données personnelles (APDP).',
       ] },
     ],
   },
@@ -55,14 +60,14 @@ const content: Record<Lang, Record<'legal' | 'privacy', Section[]>> = {
     legal: [
       { title: 'Site publisher', paragraphs: [
         'DMG Corporate, an investment company being created. The company is not registered yet.',
-        'Legal form: [TO BE COMPLETED]',
-        'Country and registered address: [TO BE COMPLETED]',
-        'Registration number: [TO BE COMPLETED once the company exists]',
-        'Person responsible for publication: [TO BE COMPLETED]',
+        'The legal form and registration number will be published here once the company exists.',
+        `Address: ${address.en}.`,
+        `Person responsible for publication: ${founder.name}.`,
+        ...siteAddress('Website address: '),
         'Contact: see the Contact page.',
       ] },
       { title: 'Hosting', paragraphs: [
-        'Host: [TO BE COMPLETED, GitHub Pages (GitHub, Inc.) is planned]',
+        'This site is hosted by GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.',
       ] },
       { title: 'Intellectual property', paragraphs: [
         'The texts, logos and images of this site may not be reused without permission.',
@@ -70,20 +75,20 @@ const content: Record<Lang, Record<'legal' | 'privacy', Section[]>> = {
     ],
     privacy: [
       { title: 'Controller', paragraphs: [
-        'DMG Corporate, an investment company being created. Person responsible: [TO BE COMPLETED]. Contact: see the Contact page.',
+        'DMG Corporate, an investment company being created. Person responsible: ' + founder.name + '. Contact: see the Contact page.',
       ] },
       { title: 'Data collected', paragraphs: [
-        'Once the contact form is active: your name, email address and message, only to answer your request. Form service used: [TO BE COMPLETED]',
+        'The contact form is not active yet: this site does not receive or store any personal data through it. If you write to us directly, your contact details and message are used only to answer you.',
       ] },
       { title: 'Cookies and analytics', paragraphs: [
         'This site uses no cookies and no analytics tool. Your display choices (light or dark mode, reduced motion) are saved in your browser (local storage) and are never sent anywhere.',
         'The host may keep technical logs (IP address, requested page) to run the service.',
       ] },
       { title: 'Retention', paragraphs: [
-        'Messages received through the form: [TO BE COMPLETED]',
+        'The site itself keeps no messages. The retention period will be stated here once the form is active.',
       ] },
       { title: 'Your rights', paragraphs: [
-        'You can ask for access, correction or deletion of your data through the Contact page. Applicable law and supervisory authority: [TO BE COMPLETED depending on the country]',
+        'You can ask for access, correction or deletion of your data through the Contact page. The applicable law is Law No. 2017-20 on the Digital Code of the Republic of Benin. The supervisory authority is the Autorité de protection des données personnelles (APDP).',
       ] },
     ],
   },

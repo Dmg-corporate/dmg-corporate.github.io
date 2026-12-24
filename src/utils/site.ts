@@ -4,9 +4,15 @@ export const SITE_NAME = 'DMG Corporate';
 export const contact: { email: string; whatsapp: string } = {
   // À COMPLÉTER : adresse e-mail publique. Vide = bouton masqué.
   email: '',
-  // À COMPLÉTER : numéro WhatsApp avec indicatif, chiffres seulement. Vide = bouton masqué.
-  whatsapp: '',
+  // Donné par Wesley le 24/12/2026 : +229 01 54 69 73 74. Chiffres seulement. Vide = bouton masqué.
+  whatsapp: '2290154697374',
 };
+
+// Adresse donnée par Wesley le 24/12/2026. La société n'est pas immatriculée : ne pas parler de « siège social ».
+export const address = {
+  fr: 'Houéyiho, Cotonou, département du Littoral, Bénin',
+  en: 'Houéyiho, Cotonou, Littoral Department, Benin',
+} as const;
 
 // Fondateur : liens publics repris de son portfolio. Vide = lien masqué.
 export const founder = {
