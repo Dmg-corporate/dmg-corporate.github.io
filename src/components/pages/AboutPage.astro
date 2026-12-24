@@ -5,6 +5,9 @@ import Founder from '../ui/Founder.astro';
 import MissionGrid from '../ui/MissionGrid.astro';
 import PageHeader from '../ui/PageHeader.astro';
 import Photo from '../ui/Photo.astro';
+import ContentSections from '../ui/ContentSections.astro';
+import Faq from '../ui/Faq.astro';
+import { faqNodes } from '../../utils/seo';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
@@ -13,7 +16,7 @@ const t = useTranslations(lang);
 const blocks = ['role', 'name'] as const;
 ---
 
-<BaseLayout title={t('about.title')} description={t('about.description')} lang={lang} path="about/" breadcrumbs={[{ name: t('nav.about'), path: 'about/' }]}>
+<BaseLayout title={t('about.title')} description={t('about.description')} lang={lang} path="about/" breadcrumbs={[{ name: t('nav.about'), path: 'about/' }]} schema={faqNodes(lang, 'about')}>
   <PageHeader lang={lang} photo="hands" id="about-title" title={t('about.heading')} intro={t('about.intro')} />
 
   <section class="wrap py-20 md:py-28" aria-labelledby="about-vision">
@@ -40,7 +43,11 @@ const blocks = ['role', 'name'] as const;
     </div>
   </section>
 
-  <Founder lang={lang} />
+  <ContentSections lang={lang} page="about" />
+
+  <div class="border-t border-line"><Founder lang={lang} /></div>
+
+  <Faq lang={lang} page="about" />
 
   <CallToAction lang={lang} />
 </BaseLayout>

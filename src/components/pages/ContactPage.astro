@@ -4,6 +4,9 @@ import Button from '../ui/Button.astro';
 import ContactForm from '../ui/ContactForm.astro';
 import PageHeader from '../ui/PageHeader.astro';
 import { address, contact } from '../../utils/site';
+import ContentSections from '../ui/ContentSections.astro';
+import Faq from '../ui/Faq.astro';
+import { faqNodes } from '../../utils/seo';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
@@ -11,7 +14,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<BaseLayout title={t('contact.title')} description={t('contact.description')} lang={lang} path="contact/" breadcrumbs={[{ name: t('nav.contact'), path: 'contact/' }]}>
+<BaseLayout title={t('contact.title')} description={t('contact.description')} lang={lang} path="contact/" breadcrumbs={[{ name: t('nav.contact'), path: 'contact/' }]} schema={faqNodes(lang, 'contact')}>
   <PageHeader lang={lang} photo="call" id="contact-title" title={t('contact.heading')} intro={t('contact.intro')} />
   <div class="wrap py-16 md:py-24">
     <h2 class="text-2xl font-semibold">{t('contact.address')}</h2>
@@ -24,4 +27,6 @@ const t = useTranslations(lang);
     )}
     <div class="max-w-3xl"><ContactForm lang={lang} /></div>
   </div>
+  <div class="border-t border-line"><ContentSections lang={lang} page="contact" /></div>
+  <Faq lang={lang} page="contact" />
 </BaseLayout>

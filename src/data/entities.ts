@@ -19,17 +19,17 @@ export interface Entity {
   /** Adresse du futur site de l'entité. Vide = bouton masqué. */
   website: string;
   cover: PhotoId;
-  activities: readonly { id: 'a' | 'b' | 'c'; photo: PhotoId }[];
+  activities: readonly { id: 'a' | 'b' | 'c' | 'd'; photo: PhotoId }[];
   more: PhotoId;
 }
 
 export const entities: readonly Entity[] = [
   {
     id: 'ai', page: 'entityAi', path: 'entities/ai/', symbol: { dark: aiDark, light: aiLight }, website: '', cover: 'laptop',
-    activities: [{ id: 'a', photo: 'expert' }, { id: 'b', photo: 'meeting' }, { id: 'c', photo: 'reading' }], more: 'team',
+    activities: [{ id: 'a', photo: 'expert' }, { id: 'b', photo: 'meeting' }, { id: 'c', photo: 'reading' }, { id: 'd', photo: 'discussion' }], more: 'team',
   },
   {
     id: 'fondation', page: 'entityFondation', path: 'entities/foundation/', symbol: { dark: fondationDark, light: fondationLight }, website: '', cover: 'classroom',
-    activities: [{ id: 'a', photo: 'teacher' }, { id: 'b', photo: 'mutualAid' }], more: 'school',
+    activities: [{ id: 'a', photo: 'teacher' }, { id: 'b', photo: 'students' }, { id: 'c', photo: 'mutualAid' }], more: 'school',
   },
 ];

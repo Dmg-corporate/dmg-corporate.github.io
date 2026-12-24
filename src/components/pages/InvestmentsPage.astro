@@ -4,6 +4,9 @@ import CallToAction from '../ui/CallToAction.astro';
 import Button from '../ui/Button.astro';
 import PageHeader from '../ui/PageHeader.astro';
 import Photo from '../ui/Photo.astro';
+import ContentSections from '../ui/ContentSections.astro';
+import Faq from '../ui/Faq.astro';
+import { faqNodes } from '../../utils/seo';
 import { localizedPath, useTranslations, type Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
@@ -16,10 +19,10 @@ const blocks = [
 ] as const;
 ---
 
-<BaseLayout title={t('investments.title')} description={t('investments.description')} lang={lang} path="investments/" breadcrumbs={[{ name: t('nav.investments'), path: 'investments/' }]}>
+<BaseLayout title={t('investments.title')} description={t('investments.description')} lang={lang} path="investments/" breadcrumbs={[{ name: t('nav.investments'), path: 'investments/' }]} schema={faqNodes(lang, 'investments')}>
   <PageHeader lang={lang} photo="discussion" focus="left" id="investments-title" title={t('investments.heading')} intro={t('investments.intro')} />
 
-  <div class="wrap grid gap-20 py-20 md:gap-28 md:py-28">
+  <div class="wrap grid gap-20 pt-20 md:gap-28 md:pt-28">
     {blocks.map(({ id, photo }, index) => (
       <section class="grid items-center gap-8 md:grid-cols-2 lg:gap-20" aria-labelledby={`investments-${id}`}>
         <Photo lang={lang} photo={photo} class={`h-64 md:h-96 ${index % 2 === 1 ? 'md:order-2' : ''}`} />
@@ -31,6 +34,8 @@ const blocks = [
     ))}
   </div>
 
+  <ContentSections lang={lang} page="investments" />
+
   <section class="wrap pb-20 md:pb-28" aria-labelledby="investments-list">
     <h2 id="investments-list" class="text-3xl md:text-4xl">{t('investments.list.title')}</h2>
     <div class="mt-6 grid items-center gap-8 border-y border-line py-10 md:grid-cols-[1fr_auto]">
@@ -41,6 +46,8 @@ const blocks = [
       </div>
     </div>
   </section>
+
+  <Faq lang={lang} page="investments" />
 
   <CallToAction lang={lang} />
 </BaseLayout>

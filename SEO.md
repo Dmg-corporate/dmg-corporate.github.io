@@ -12,7 +12,7 @@ npm run build
 npm run seo
 ```
 
-`scripts/check-seo.ts` lit chaque page construite et signale tout ce qui manque. Dernier résultat : 40 pages, 348 images, 766 liens internes, aucun problème.
+`scripts/check-seo.ts` lit chaque page construite et signale tout ce qui manque. Dernier résultat : 40 pages, 352 images, 766 liens internes, aucun problème.
 
 ## Ce qui est en place
 
@@ -26,7 +26,7 @@ npm run seo
 | Données structurées : organisation (adresse, contact), fondateur, fil d'Ariane, articles | Présentes et lisibles |
 | Liens et ancres internes | Aucun lien cassé |
 | Plan du site : 32 pages, `robots.txt` ouvert | Vérifié |
-| GEO, pour les moteurs d'IA : `llms.txt`, définitions claires, sources citées | En place |
+| GEO, pour les moteurs d'IA : `llms.txt`, 21 questions-réponses par langue (`src/data/page-content.ts`), sources citées | En place |
 
 Les huit pages de catégorie des actualités restent hors de Google (`noindex`) tant qu'elles contiennent peu d'articles.
 

@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 import { languages, localizedUrl, useTranslations, type Lang, type TranslationKey } from '../i18n/utils';
 import { isReady, pageLinks } from '../i18n/nav';
 import { getNews, entrySlug } from '../utils/content';
+import { pageContent, type ContentPage } from '../data/page-content';
 import { SITE_NAME } from '../utils/site';
 
 // Une ligne par lien : espaces normalisés, crochets du titre neutralisés (le Markdown ne casse pas).
@@ -18,6 +19,10 @@ async function sectionsFor(lang: Lang): Promise<string[]> {
     .filter((page) => page.ready)
     .map((page) => link(t(page.label), localizedUrl(lang, page.path), t(`${page.label.replace('nav.', '')}.description` as TranslationKey)));
   const blocks = [`## ${name}: pages\n\n${pages.join('\n')}`];
+
+  // Questions et réponses visibles sur les pages : réponses courtes, faciles à citer.
+  const faq = (Object.keys(pageContent) as ContentPage[]).flatMap((page) => pageContent[page][lang].faq);
+  blocks.push(`## ${name}: ${t('faq.title')}\n\n${faq.map(({ question, answer }) => `### ${question}\n\n${answer}`).join('\n\n')}`);
 
   // `!draft` explicite : en dev, les brouillons ne doivent pas entrer dans le fichier.
   const news = isReady('news/') ? (await getNews(lang)).filter((entry) => !entry.data.draft) : [];

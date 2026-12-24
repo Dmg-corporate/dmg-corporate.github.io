@@ -5,6 +5,8 @@ import { getImage } from 'astro:assets';
 import { defaultLang, languages, localizedUrl, useTranslations, type Lang } from '../i18n/utils';
 import { SITE_NAME, contact, founder, postalAddress } from './site';
 
+import { pageContent, type ContentPage } from '../data/page-content';
+
 export interface Crumb {
   name: string;
   /** Chemin sous /{lang}/ ('' = accueil). */
@@ -78,6 +80,17 @@ export function breadcrumbNode(lang: Lang, crumbs: Crumb[]): JsonLdNode {
       item: localizedUrl(lang, crumb.path),
     })),
   };
+}
+
+/** Questions fréquentes visibles sur la page ; tableau vide si la page n'en a pas. */
+export function faqNodes(lang: Lang, page: ContentPage): JsonLdNode[] {
+  const { faq } = pageContent[page][lang];
+  if (faq.length === 0) return [];
+  return [{
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+  }];
 }
 
 interface PageFields {

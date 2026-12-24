@@ -1,0 +1,33 @@
+---
+// Sections détaillées d'une page (data/page-content.ts) : grille simple, étapes numérotées et source citée.
+import { pageContent, type ContentPage } from '../../data/page-content';
+import type { Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang; page: ContentPage }
+const { lang, page } = Astro.props;
+const { sections } = pageContent[page][lang];
+const columns = (count: number): string => (count === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : count === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3');
+---
+
+<div class="wrap grid gap-20 py-20 md:gap-28 md:py-28">
+  {sections.map(({ id, title, intro, items = [], steps, source }) => {
+    const List = steps ? 'ol' : 'ul';
+    return (
+      <section aria-labelledby={`${page}-${id}`}>
+        <h2 id={`${page}-${id}`} class="text-4xl md:text-5xl">{title}</h2>
+        {intro && <p class="mt-5 max-w-prose text-lg text-muted">{intro}</p>}
+        {items.length > 0 && (
+          <List class:list={['mt-10 grid gap-x-8 gap-y-10', columns(items.length)]} role="list">
+            {items.map((item, index) => (
+              <li class="border-t border-line pt-5">
+                <h3 class="text-2xl">{steps && <span class="mr-2 text-ice">{index + 1}.</span>}{item.title}</h3>
+                <p class="mt-2 max-w-prose text-muted">{item.text}</p>
+              </li>
+            ))}
+          </List>
+        )}
+        {source && <p class="mt-6 text-sm"><a href={source.href} rel="noopener" class="inline-block py-1 text-muted underline underline-offset-4">{source.label}</a></p>}
+      </section>
+    );
+  })}
+</div>

@@ -1,0 +1,24 @@
+---
+// Questions fréquentes d'une page. Le même texte sert aux données structurées (faqNode dans utils/seo.ts).
+import { pageContent, type ContentPage } from '../../data/page-content';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang; page: ContentPage }
+const { lang, page } = Astro.props;
+const { faq } = pageContent[page][lang];
+const t = useTranslations(lang);
+---
+
+{faq.length > 0 && (
+  <section class="wrap grid gap-8 pb-20 md:pb-28 lg:grid-cols-[1fr_2fr] lg:gap-20" aria-labelledby={`${page}-faq`}>
+    <h2 id={`${page}-faq`} class="text-4xl md:text-5xl">{t('faq.title')}</h2>
+    <div class="border-t border-line">
+      {faq.map(({ question, answer }) => (
+        <details class="border-b border-line">
+          <summary class="cursor-pointer py-5"><h3 class="inline text-2xl">{question}</h3></summary>
+          <p class="max-w-prose pb-6 text-muted">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

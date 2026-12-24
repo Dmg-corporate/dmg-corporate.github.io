@@ -6,6 +6,9 @@ import CallToAction from '../ui/CallToAction.astro';
 import EntitySymbol from '../ui/EntitySymbol.astro';
 import Fracture from '../ui/Fracture.astro';
 import Photo from '../ui/Photo.astro';
+import ContentSections from '../ui/ContentSections.astro';
+import Faq from '../ui/Faq.astro';
+import { faqNodes } from '../../utils/seo';
 import { entities, type EntityId } from '../../data/entities';
 import { localizedPath, useTranslations, type Lang, type TranslationKey } from '../../i18n/utils';
 
@@ -17,7 +20,7 @@ const p = (key: string): string => t(`${entity.page}.${key}` as TranslationKey);
 const name = t(`entities.${id}.name`);
 ---
 
-<BaseLayout title={p('title')} description={p('description')} lang={lang} path={entity.path} breadcrumbs={[{ name: t('nav.entities'), path: 'entities/' }, { name, path: entity.path }]}>
+<BaseLayout title={p('title')} description={p('description')} lang={lang} path={entity.path} breadcrumbs={[{ name: t('nav.entities'), path: 'entities/' }, { name, path: entity.path }]} schema={faqNodes(lang, entity.page)}>
   <Fracture lang={lang} photo={entity.cover}>
     <a href={localizedPath(lang, 'entities/')} class="inline-block py-2 text-sm text-ice underline underline-offset-4">{t('entities.back')}</a>
     <div class="mt-4 flex items-center gap-4">
@@ -29,7 +32,7 @@ const name = t(`entities.${id}.name`);
     {entity.website && <div class="mt-6"><Button href={entity.website} variant="primary">{t('entities.website')}</Button></div>}
   </Fracture>
 
-  <section class="wrap py-20 md:py-28" aria-labelledby="entity-activities">
+  <section class="wrap pt-20 md:pt-28" aria-labelledby="entity-activities">
     <h2 id="entity-activities" class="text-4xl md:text-5xl">{t('entities.activities')}</h2>
     <ul class:list={['mt-10 grid gap-10', entity.activities.length === 3 ? 'md:grid-cols-3 md:gap-8' : 'sm:grid-cols-2']} role="list">
       {entity.activities.map(({ id: key, photo }) => (
@@ -42,6 +45,8 @@ const name = t(`entities.${id}.name`);
     </ul>
   </section>
 
+  <ContentSections lang={lang} page={entity.page} />
+
   <section class="night" aria-labelledby="entity-more">
     <div class="wrap grid items-center gap-10 py-20 md:grid-cols-2 md:py-28 lg:gap-20">
       <div>
@@ -51,6 +56,8 @@ const name = t(`entities.${id}.name`);
       <Photo lang={lang} photo={entity.more} class="h-72 object-[50%_60%] md:h-[26rem]" />
     </div>
   </section>
+
+  <div class="pt-20 md:pt-28"><Faq lang={lang} page={entity.page} /></div>
 
   <CallToAction lang={lang} />
 </BaseLayout>

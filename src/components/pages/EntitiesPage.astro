@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CallToAction from '../ui/CallToAction.astro';
 import EntityCards from '../ui/EntityCards.astro';
 import PageHeader from '../ui/PageHeader.astro';
+import ContentSections from '../ui/ContentSections.astro';
+import { faqNodes } from '../../utils/seo';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
@@ -10,8 +12,9 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<BaseLayout title={t('entities.title')} description={t('entities.description')} lang={lang} path="entities/" breadcrumbs={[{ name: t('nav.entities'), path: 'entities/' }]}>
+<BaseLayout title={t('entities.title')} description={t('entities.description')} lang={lang} path="entities/" breadcrumbs={[{ name: t('nav.entities'), path: 'entities/' }]} schema={faqNodes(lang, 'entities')}>
   <PageHeader lang={lang} photo="conversation" focus="right" id="entities-title" title={t('entities.heading')} intro={t('entities.intro')} />
-  <div class="wrap py-20 md:py-28"><EntityCards lang={lang} level="h2" /></div>
+  <div class="wrap pt-20 md:pt-28"><EntityCards lang={lang} level="h2" /></div>
+  <ContentSections lang={lang} page="entities" />
   <CallToAction lang={lang} />
 </BaseLayout>

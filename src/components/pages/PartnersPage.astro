@@ -6,6 +6,9 @@ import PageHeader from '../ui/PageHeader.astro';
 import PartnerStrip from '../ui/PartnerStrip.astro';
 import Photo from '../ui/Photo.astro';
 import { portfolio } from '../../data/portfolio';
+import ContentSections from '../ui/ContentSections.astro';
+import Faq from '../ui/Faq.astro';
+import { faqNodes } from '../../utils/seo';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
@@ -14,7 +17,7 @@ const t = useTranslations(lang);
 const groups = (['partner', 'stake'] as const).map((kind) => ({ kind, items: portfolio.filter((item) => item.kind === kind) })).filter(({ items }) => items.length > 0);
 ---
 
-<BaseLayout title={t('partners.title')} description={t('partners.description')} lang={lang} path="partners/" breadcrumbs={[{ name: t('nav.partners'), path: 'partners/' }]}>
+<BaseLayout title={t('partners.title')} description={t('partners.description')} lang={lang} path="partners/" breadcrumbs={[{ name: t('nav.partners'), path: 'partners/' }]} schema={faqNodes(lang, 'partners')}>
   <PageHeader lang={lang} photo="encounter" id="partners-title" title={t('partners.heading')} intro={t('partners.intro')} />
 
   <section class="py-20 md:py-28" aria-labelledby="partners-list" data-marquee-section>
@@ -40,12 +43,14 @@ const groups = (['partner', 'stake'] as const).map((kind) => ({ kind, items: por
     ))}
   </section>
 
-  <section class="wrap grid items-center gap-10 pb-20 md:grid-cols-2 md:pb-28 lg:gap-20" aria-labelledby="partners-why">
+  <section class="wrap grid items-center gap-10 md:grid-cols-2 lg:gap-20" aria-labelledby="partners-why">
     <Photo lang={lang} photo="agreement" class="h-72 md:h-[26rem]" />
     <div>
       <h2 id="partners-why" class="text-4xl md:text-5xl">{t('partners.why.title')}</h2>
       <p class="mt-5 max-w-prose text-lg text-muted">{t('partners.why.text')}</p>
     </div>
   </section>
+  <ContentSections lang={lang} page="partners" />
+  <Faq lang={lang} page="partners" />
   <CallToAction lang={lang} />
 </BaseLayout>
