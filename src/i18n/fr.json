@@ -182,5 +182,11 @@
   "news.category.finance": "Bourse et investissement",
   "news.category.world": "Économie mondiale",
   "news.category.tech": "Technologie et IA",
-  "news.category.impact": "Éducation et société"
+  "news.category.impact": "Éducation et société",
+  "press.title": "Dans la presse",
+  "press.markets": "Bourses et marchés",
+  "press.economy": "Finance et entreprises",
+  "press.tech": "Technologie",
+  "press.english": "en anglais",
+  "press.note": "Chaque titre mène à l'article, sur le site qui l'a publié. Sélection mise à jour le"
 }

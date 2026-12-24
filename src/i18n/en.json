@@ -182,5 +182,11 @@
   "news.category.finance": "Markets and investment",
   "news.category.world": "World economy",
   "news.category.tech": "Technology and AI",
-  "news.category.impact": "Education and society"
+  "news.category.impact": "Education and society",
+  "press.title": "In the press",
+  "press.markets": "Stock exchanges and markets",
+  "press.economy": "Finance and companies",
+  "press.tech": "Technology",
+  "press.english": "in English",
+  "press.note": "Each headline links to the article on the site that published it. Selection updated on"
 }

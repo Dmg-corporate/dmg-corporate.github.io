@@ -3,6 +3,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../news/ArticleCard.astro';
 import CategoryNav from '../news/CategoryNav.astro';
+import PressReview from '../news/PressReview.astro';
 import PageHeader from '../ui/PageHeader.astro';
 import { isReady } from '../../i18n/nav';
 import { getNews } from '../../utils/content';
@@ -31,4 +32,5 @@ const breadcrumbs = [{ name: t('nav.news'), path: 'news/' }, ...(name ? [{ name,
       <p class="card mt-10 p-8 text-muted">{t('news.empty')}</p>
     )}
   </div>
+  {!category && <PressReview lang={lang} />}
 </BaseLayout>
