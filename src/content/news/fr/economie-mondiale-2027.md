@@ -1,5 +1,5 @@
 ---
-title: "Économie mondiale : ce que prévoient le FMI et la Banque mondiale pour 2027"
+title: "Économie mondiale : ce qu'il faut attendre de 2027"
 description: "Après un ralentissement en 2026, le FMI et la Banque mondiale attendent une reprise en 2027. L'Afrique subsaharienne ferait mieux que la moyenne mondiale."
 date: 2026-12-24
 category: world

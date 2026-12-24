@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "press": "node scripts/refresh-press.ts",
+    "seo": "node scripts/check-seo.ts",
     "astro": "astro"
   },
   "engines": {

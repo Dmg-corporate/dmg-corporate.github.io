@@ -1,5 +1,5 @@
 ---
-title: "World economy: what the IMF and the World Bank expect for 2027"
+title: "World economy: what to expect in 2027"
 description: "After a slowdown in 2026, the IMF and the World Bank expect a recovery in 2027. Sub-Saharan Africa would grow faster than the world average."
 date: 2026-12-24
 category: world

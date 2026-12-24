@@ -1,6 +1,6 @@
 ---
 // Haut de page : texte à gauche, photo à droite, séparés par la ligne de lumière du losange DMG.
-// Mêmes proportions que le logo (0, +12, -12, +12, 0). size="home" : plein écran ; "page" : pages intérieures.
+// Mêmes proportions que le logo (0, +12, -12, +12, 0). size="home" : plein écran, et photo en grand losange sur téléphone ; "page" : pages intérieures.
 import { Image } from 'astro:assets';
 import { photos, type PhotoId } from '../../data/photos';
 import type { Lang } from '../../i18n/utils';
@@ -14,5 +14,8 @@ const { lang, photo, size = 'page', focus = 'center' } = Astro.props;
   <div class="fracture-ice" aria-hidden="true"></div>
   <div class="fracture-panel" aria-hidden="true"></div>
   <svg class="fracture-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="54,0 57,27 51,50 57,73 54,100" vector-effect="non-scaling-stroke" /></svg>
+  {size === 'home' && (
+    <svg class="losange-line" viewBox="0 0 560 704" aria-hidden="true"><path d="M0 352 280 704 560 352" /><path class="losange-light" d="M280 604l9 34-15 26 6 40" /></svg>
+  )}
   <div class="fracture-text"><div><slot /></div></div>
 </div>
