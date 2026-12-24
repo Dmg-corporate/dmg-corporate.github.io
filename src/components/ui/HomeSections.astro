@@ -30,7 +30,7 @@ const news = isReady('news/') ? (await getNews(lang)).slice(0, 3) : [];
 <section class="wrap grid items-center gap-12 py-20 md:grid-cols-2 md:py-28 lg:gap-20" aria-labelledby="home-invest">
   <div>
     <h2 id="home-invest" class="text-4xl md:text-5xl">{t('investments.heading')}</h2>
-    <p class="mt-5 max-w-xl text-lg text-muted">{t('investments.invest.text')}</p>
+    <p class="mt-5 max-w-xl text-lg text-muted">{t('home.invest.text')}</p>
     <div class="mt-8"><Button href={localizedPath(lang, 'investments/')}>{t('home.invest.link')}</Button></div>
   </div>
   <Photo lang={lang} photo="discussion" class="h-72 object-[75%_50%] md:h-[28rem]" />
