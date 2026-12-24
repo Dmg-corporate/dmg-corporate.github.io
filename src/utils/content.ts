@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { languages, type Lang } from '../i18n/utils';
-import { newsCategories } from '../data/news-categories';
+import { newsCategories, pressTopics, type NewsCategory } from '../data/news-categories';
+import press from '../data/press.json';
 
 export type NewsEntry = CollectionEntry<'news'>;
 
@@ -20,12 +21,16 @@ export async function newsStaticPaths(lang: Lang) {
   return (await getNews(lang)).map((entry) => ({ params: { slug: entrySlug(entry.id) }, props: { entry } }));
 }
 
-/** `getStaticPaths` des pages de catégorie : seulement celles qui ont au moins un article. */
-export async function categoryStaticPaths(lang: Lang) {
+/** Catégories qui ont au moins un article ou un titre de presse. */
+export async function usedCategories(lang: Lang): Promise<NewsCategory[]> {
   const entries = await getNews(lang);
-  return newsCategories
-    .filter((category) => entries.some((entry) => entry.data.category === category))
-    .map((category) => ({ params: { category }, props: { category } }));
+  const topics = new Set(press.items.map((item) => item.topic));
+  return newsCategories.filter((category) => entries.some((entry) => entry.data.category === category) || pressTopics.some((topic) => topic.category === category && topics.has(topic.id)));
+}
+
+/** `getStaticPaths` des pages de catégorie. */
+export async function categoryStaticPaths(lang: Lang) {
+  return (await usedCategories(lang)).map((category) => ({ params: { category }, props: { category } }));
 }
 
 /**

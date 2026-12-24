@@ -187,6 +187,7 @@
   "press.markets": "Bourses et marchés",
   "press.economy": "Finance et entreprises",
   "press.tech": "Technologie",
-  "press.english": "en anglais",
-  "press.note": "Chaque titre mène à l'article, sur le site qui l'a publié. Sélection mise à jour le"
+  "press.note": "Chaque titre mène à l'article, sur le site qui l'a publié. Sélection mise à jour le",
+  "press.brvm": "BRVM et marché régional",
+  "press.otherLanguage": "en anglais"
 }

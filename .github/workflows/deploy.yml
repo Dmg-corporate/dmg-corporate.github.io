@@ -6,6 +6,9 @@ on:
     branches: [main]
   # Lancement manuel depuis l'onglet Actions
   workflow_dispatch:
+  # Revue de presse : le site se reconstruit seul trois fois par jour (heures UTC)
+  schedule:
+    - cron: '17 6,12,18 * * *'
 
 # Droits minimaux par défaut ; le job `deploy` demande ceux de publication.
 permissions:
@@ -26,6 +29,8 @@ jobs:
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
         with:
           node-version: 24
+          # Récupère les derniers titres, puis construit. Un flux en panne ne bloque pas la publication.
+          build-cmd: npm run build:live
         env:
           # URL publique du formulaire de contact (Formspree ou Web3Forms), lue au build.
           # Variable de dépôt (Settings > Secrets and variables > Actions > Variables), pas un secret.

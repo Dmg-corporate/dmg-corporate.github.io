@@ -26,14 +26,6 @@
       "language": "fr"
     },
     {
-      "topic": "economy",
-      "title": "Côte d’Ivoire : la CDC-CI souscrit au fonds PME d’Enko Capital",
-      "url": "https://www.financialafrik.com/2026/12/24/cote-divoire-la-cdc-ci-souscrit-au-fonds-pme-denko-capital/",
-      "date": "2026-12-24",
-      "source": "Financial Afrik",
-      "language": "fr"
-    },
-    {
       "topic": "markets",
       "title": "Maroc : Watec fait son entrée à la Bourse de Casablanca",
       "url": "https://www.financialafrik.com/2026/12/24/maroc-watec-fait-son-entree-a-la-bourse-de-casablanca/",
@@ -58,11 +50,75 @@
       "language": "fr"
     },
     {
+      "topic": "brvm",
+      "title": "30 ANS de BRVM : L’épargne est là, les entreprises manquent à l’appel",
+      "url": "https://www.lejecos.com/30-ANS-de-BRVM-L-epargne-est-la-les-entreprises-manquent-a-l-appel_a32097.html",
+      "date": "2026-12-24",
+      "source": "Le Journal de l'Économie Sénégalaise",
+      "language": "fr"
+    },
+    {
+      "topic": "brvm",
+      "title": "BRVM : Leader d’un modèle rare",
+      "url": "https://www.lejecos.com/BRVM-Leader-d-un-modele-rare_a32096.html",
+      "date": "2026-12-24",
+      "source": "Le Journal de l'Économie Sénégalaise",
+      "language": "fr"
+    },
+    {
+      "topic": "brvm",
+      "title": "Le Mali lève 22 milliards de FCFA sur le marché financier de l’UEMOA.",
+      "url": "https://www.lejecos.com/Le-Mali-leve-22-milliards-de-FCFA-sur-le-marche-financier-de-l-UEMOA_a32095.html",
+      "date": "2026-12-24",
+      "source": "Le Journal de l'Économie Sénégalaise",
+      "language": "fr"
+    },
+    {
+      "topic": "brvm",
+      "title": "COMMUNIQUE DE PRESSE: la BRVM et la Bourse du Rwanda (RSE) signent un protocole d’accord pour développer la finance durable et rapprocher leurs marchés",
+      "url": "https://leconomistedufaso.com/2026/12/24/communique-de-presse-la-brvm-et-la-bourse-du-rwanda-rse-signent-un-protocole-daccord-pour-developper-la-finance-durable-et-rapprocher-leurs-marches/",
+      "date": "2026-12-24",
+      "source": "L'Économiste du Faso",
+      "language": "fr"
+    },
+    {
+      "topic": "economy",
+      "title": "Algérie : les réserves d’or passent de 24,07 à 25,45 milliards de dollars en trois mois",
+      "url": "https://lanouvelletribune.info/2026/12/algerie-les-reserves-dor-passent-de-2407-a-2545-milliards-de-dollars-en-trois-mois/",
+      "date": "2026-12-24",
+      "source": "La Nouvelle Tribune",
+      "language": "fr"
+    },
+    {
+      "topic": "markets",
+      "title": "Bourse du Nigeria : la raffinerie Dangote doit ouvrir un peu plus son capital",
+      "url": "https://lanouvelletribune.info/2026/12/bourse-du-nigeria-la-raffinerie-dangote-doit-ouvrir-un-peu-plus-son-capital/",
+      "date": "2026-12-24",
+      "source": "La Nouvelle Tribune",
+      "language": "fr"
+    },
+    {
+      "topic": "economy",
+      "title": "Visa et Mastercard : avec le QR code, la Russie contourne peu à peu le blocage de ses cartes",
+      "url": "https://lanouvelletribune.info/2026/12/tanzanie-prives-de-visa-et-mastercard-les-touristes-russes-peuvent-desormais-payer-par-qr-code/",
+      "date": "2026-12-24",
+      "source": "La Nouvelle Tribune",
+      "language": "fr"
+    },
+    {
       "topic": "economy",
       "title": "AfDB: Sidi Ould Tah Aims for Reform with Zero Job Losses",
       "url": "https://www.financialafrik.com/en/2026/12/24/afdb-sidi-ould-tah-aims-for-reform-with-zero-job-losses/",
       "date": "2026-12-24",
       "source": "Financial Afrik",
+      "language": "en"
+    },
+    {
+      "topic": "economy",
+      "title": "Africa hopes for 2027 carbon credit boost from aviation scheme",
+      "url": "https://african.business/2026/12/trade-investment/africa-hopes-for-carbon-credit-boost-from-aviation-scheme",
+      "date": "2026-12-24",
+      "source": "African Business",
       "language": "en"
     },
     {
@@ -88,6 +144,22 @@
       "date": "2026-12-24",
       "source": "TechCabal",
       "language": "en"
+    },
+    {
+      "topic": "economy",
+      "title": "Soutien à l’énergie et à l’agriculture La Bad accorde un prêt de 196,7 milliards de FCFA au Sénégal",
+      "url": "https://www.lejecos.com/Soutien-a-l-energie-et-a-l-agriculture-La-Bad-accorde-un-pret-de-1967-milliards-de-FCFA-au-Senegal_a32093.html",
+      "date": "2026-12-23",
+      "source": "Le Journal de l'Économie Sénégalaise",
+      "language": "fr"
+    },
+    {
+      "topic": "economy",
+      "title": "Mines au Burkina : les fournisseurs locaux peuvent désormais proposer leurs offres en ligne",
+      "url": "https://lanouvelletribune.info/2026/12/mines-au-burkina-les-fournisseurs-locaux-peuvent-desormais-proposer-leurs-offres-en-ligne/",
+      "date": "2026-12-23",
+      "source": "La Nouvelle Tribune",
+      "language": "fr"
     },
     {
       "topic": "markets",
@@ -131,19 +203,59 @@
     },
     {
       "topic": "economy",
-      "title": "South Africa: Sanlam Completes Acquisition of Remaining Shares in Santam",
-      "url": "https://www.financialafrik.com/en/2026/12/23/south-africa-sanlam-completes-acquisition-of-remaining-shares-in-santam/",
+      "title": "Where Africa's venture capital is really going",
+      "url": "https://african.business/2026/12/innov-africa-deals/where-africas-venture-capital-is-really-going",
       "date": "2026-12-23",
-      "source": "Financial Afrik",
+      "source": "African Business",
       "language": "en"
     },
     {
-      "topic": "tech",
-      "title": "Detty December: Following the money behind Africa’s festive boom",
-      "url": "https://techcabal.com/2026/12/23/detty-december-following-the-money-behind-africas-festive-boom/",
+      "topic": "economy",
+      "title": "MEST Africa backs three AI startups as Ghana strengthens its AI ecosystem",
+      "url": "https://african.business/2026/12/innov-africa-deals/mest-africa-backs-three-ai-startups-as-ghana-strengthens-its-ai-ecosystem",
       "date": "2026-12-23",
-      "source": "TechCabal",
+      "source": "African Business",
       "language": "en"
+    },
+    {
+      "topic": "economy",
+      "title": "BULLETIN HEBDOMADAIRE DU 14 AU 18 DECEMBRE 2026",
+      "url": "https://leconomistedufaso.com/2026/12/21/bulletin-hebdomadaire-du-14-au-18-decembre-2026/",
+      "date": "2026-12-21",
+      "source": "L'Économiste du Faso",
+      "language": "fr"
+    },
+    {
+      "topic": "brvm",
+      "title": "Burkina Faso : sur UMOA-Titres, Ouagadougou lève 92 % de son dernier emprunt sur son marché domestique",
+      "url": "https://www.financialafrik.com/2026/12/17/burkina-faso-sur-umoa-titres-ouagadougou-leve-92-de-son-dernier-emprunt-sur-son-marche-domestique/",
+      "date": "2026-12-17",
+      "source": "Financial Afrik",
+      "language": "fr"
+    },
+    {
+      "topic": "brvm",
+      "title": "Côte d’Ivoire : Solibra dope ses ventes mais voit ses marges s’éroder",
+      "url": "https://www.financialafrik.com/2026/12/14/cote-divoire-solibra-dope-ses-ventes-mais-voit-ses-marges-seroder/",
+      "date": "2026-12-14",
+      "source": "Financial Afrik",
+      "language": "fr"
+    },
+    {
+      "topic": "brvm",
+      "title": "LA BRVM LANCE BRVM ACADEMY, UNE NOUVELLE PLATEFORME DÉDIÉE À L'ÉDUCATION FINANCIÈRE ET À LA FORMATION AUX MÉTIERS DES MARCHÉS DE CAPITAUX",
+      "url": "https://www.brvm.org/fr/mediacentre/actualites/la-brvm-lance-brvm-academy-une-nouvelle-plateforme-dediee-leducation",
+      "date": "2026-12-08",
+      "source": "BRVM",
+      "language": "fr"
+    },
+    {
+      "topic": "brvm",
+      "title": "BRVM : Sonatel bondit de 7,34 % et se rapproche des 4 000 FCFA",
+      "url": "https://www.financialafrik.com/2026/12/03/brvm-sonatel-bondit-de-734-et-se-rapproche-des-4-000-fcfa/",
+      "date": "2026-12-03",
+      "source": "Financial Afrik",
+      "language": "fr"
     }
   ]
 }

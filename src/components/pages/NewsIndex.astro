@@ -22,15 +22,15 @@ const breadcrumbs = [{ name: t('nav.news'), path: 'news/' }, ...(name ? [{ name,
 <!-- Pages de catégorie : hors des moteurs tant qu'elles ont peu d'articles (voir le sitemap dans astro.config.mjs). -->
 <BaseLayout title={name ? `${name} | ${t('news.title')}` : t('news.title')} description={name ? `${name} : ${t('news.description')}` : t('news.description')} lang={lang} path={path} noindex={Boolean(category) || !isReady('news/')} breadcrumbs={breadcrumbs}>
   <PageHeader lang={lang} photo="reading" id="news-title" title={name ?? t('news.heading')} intro={t('news.intro')} />
-  <div class="wrap pt-10 pb-24">
+  <div class="wrap pt-10 pb-16">
     <CategoryNav lang={lang} current={category} />
     {entries.length > 0 ? (
       <div class="mt-12 grid gap-x-6 gap-y-12 min-[560px]:grid-cols-2 lg:grid-cols-3">
         {entries.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
       </div>
-    ) : (
+    ) : !category && (
       <p class="card mt-10 p-8 text-muted">{t('news.empty')}</p>
     )}
   </div>
-  {!category && <PressReview lang={lang} />}
+  <PressReview lang={lang} category={category} />
 </BaseLayout>

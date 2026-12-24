@@ -7,36 +7,37 @@ import { MAX_AGE_DAYS, pressSummary } from '../../data/press-summary';
 import { useTranslations, type Lang } from '../../i18n/utils';
 import { formatDate } from '../../utils/dates';
 import type { PhotoId } from '../../data/photos';
+import { pressTopics, type NewsCategory } from '../../data/news-categories';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; category?: NewsCategory }
+const { lang, category } = Astro.props;
 const t = useTranslations(lang);
-// La technologie n'a pas de source en français : la page française affiche les titres anglais, signalés comme tels.
-const topics = ([
-  { id: 'markets', photo: 'city', source: lang },
-  { id: 'economy', photo: 'meeting', source: lang },
-  { id: 'tech', photo: 'laptop', source: 'en' },
-] as const satisfies readonly { id: string; photo: PhotoId; source: Lang }[])
+// Une rubrique sans source dans la langue de la page affiche l'autre langue, signalée sur chaque titre.
+const photos: Record<string, PhotoId> = { brvm: 'city', markets: 'meeting', economy: 'team', tech: 'laptop' };
+const sources: Record<string, Lang> = { brvm: 'fr', markets: lang, economy: lang, tech: 'en' };
+const topics = pressTopics
+  .filter((topic) => !category || topic.category === category)
+  .map(({ id }) => ({ id, photo: photos[id] ?? 'city', source: sources[id] ?? lang }))
   .map((topic) => ({ ...topic, items: press.items.filter((item) => item.topic === topic.id && item.language === topic.source) }))
   .filter(({ items }) => items.length > 0);
 const age = (new Date(press.updated).valueOf() - new Date(pressSummary.date).valueOf()) / 86_400_000;
 ---
 
 {topics.length > 0 && (
-  <section class="border-t border-line py-20 md:py-28" aria-labelledby="press-title">
+  <section class="border-t border-line py-20" aria-labelledby="press-title">
     <div class="wrap">
       <h2 id="press-title" class="text-4xl md:text-5xl">{t('press.title')}</h2>
-      {age <= MAX_AGE_DAYS && <p class="mt-5 max-w-3xl text-lg text-muted">{pressSummary.text[lang]}</p>}
-      <div class="mt-12 grid gap-x-10 gap-y-14 lg:grid-cols-3">
+      {!category && age <= MAX_AGE_DAYS && <p class="mt-5 max-w-3xl text-lg text-muted">{pressSummary.text[lang]}</p>}
+      <div class="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">
         {topics.map(({ id, photo, items }) => (
           <div>
-            <Photo lang={lang} photo={photo} class="aspect-[3/2]" />
+            <Photo lang={lang} photo={photo} class="aspect-[21/9]" />
             <h3 class="mt-5 text-3xl">{t(`press.${id}`)}</h3>
             <ul class="mt-3" role="list">
               {items.map((item) => (
                 <li class="border-t border-line py-4">
                   <a href={item.url} rel="noopener" lang={item.language === lang ? undefined : item.language} class="font-semibold underline-offset-4 hover:underline">{item.title}</a>
-                  <p class="mt-1 text-sm text-muted">{item.source}, <time datetime={item.date}>{formatDate(new Date(item.date), lang)}</time>{item.language !== lang && ` (${t('press.english')})`}</p>
+                  <p class="mt-1 text-sm text-muted">{item.source}, <time datetime={item.date}>{formatDate(new Date(item.date), lang)}</time>{item.language !== lang && ` (${t('press.otherLanguage')})`}</p>
                 </li>
               ))}
             </ul>

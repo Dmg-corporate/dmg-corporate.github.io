@@ -12,7 +12,7 @@ npm run build
 npm run seo
 ```
 
-`scripts/check-seo.ts` lit chaque page construite et signale tout ce qui manque. Dernier résultat : 38 pages, 328 images, 722 liens internes, aucun problème.
+`scripts/check-seo.ts` lit chaque page construite et signale tout ce qui manque. Dernier résultat : 40 pages, 348 images, 766 liens internes, aucun problème.
 
 ## Ce qui est en place
 
@@ -28,7 +28,7 @@ npm run seo
 | Plan du site : 32 pages, `robots.txt` ouvert | Vérifié |
 | GEO, pour les moteurs d'IA : `llms.txt`, définitions claires, sources citées | En place |
 
-Les six pages de catégorie des actualités restent hors de Google (`noindex`) tant qu'elles contiennent peu d'articles.
+Les huit pages de catégorie des actualités restent hors de Google (`noindex`) tant qu'elles contiennent peu d'articles.
 
 ## Mots visés
 
@@ -49,9 +49,16 @@ Aucun volume de recherche n'a été mesuré.
 
 ## Revue de presse
 
+Neuf flux publics : BRVM, Financial Afrik (BRVM, français, anglais), Le Journal de l'Économie Sénégalaise, L'Économiste du Faso, La Nouvelle Tribune, African Business et TechCabal. La liste est dans `scripts/refresh-press.ts`.
+
+**Une fois en ligne**, GitHub reconstruit le site trois fois par jour avec les derniers titres (`.github/workflows/deploy.yml`). GitHub suspend ces tâches si un dépôt public reste 60 jours sans activité : un commit ou un clic les relance.
+
+**Avant la mise en ligne**, lancer la commande à la main :
+
 ```powershell
 npm run press
 ```
 
-La commande récupère les derniers titres. Ensuite, réécrire le résumé dans `src/data/press-summary.ts` : il disparaît du site s'il a plus de 14 jours d'écart avec les titres.
-On n'affiche que le titre, la source, la date et le lien. Financial Afrik interdit la reproduction de ses contenus ; les conditions de TechCabal n'ont pas pu être lues.
+Le résumé de `src/data/press-summary.ts` est écrit à la main. Il disparaît du site quand il a plus de 14 jours d'écart avec les titres.
+
+On n'affiche que le titre, la source, la date et le lien. Financial Afrik et La Nouvelle Tribune interdisent la reproduction de leurs contenus. Les conditions des autres sites n'ont pas été trouvées ou n'ont pas pu être lues.

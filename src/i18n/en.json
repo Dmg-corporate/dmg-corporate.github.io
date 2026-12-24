@@ -187,6 +187,7 @@
   "press.markets": "Stock exchanges and markets",
   "press.economy": "Finance and companies",
   "press.tech": "Technology",
-  "press.english": "in English",
-  "press.note": "Each headline links to the article on the site that published it. Selection updated on"
+  "press.note": "Each headline links to the article on the site that published it. Selection updated on",
+  "press.brvm": "BRVM and regional market",
+  "press.otherLanguage": "in French"
 }
