@@ -8,6 +8,14 @@ export const contact: { email: string; whatsapp: string } = {
   whatsapp: '',
 };
 
+// Fondateur : liens publics repris de son portfolio. Vide = lien masqué.
+export const founder = {
+  name: 'Wesley Domingo',
+  portfolio: 'https://wesley-dmg.github.io/',
+  linkedin: 'https://www.linkedin.com/in/wesleydomingo01/',
+  github: 'https://github.com/Wesley-dmg',
+} as const;
+
 /** Point d'envoi du formulaire (Formspree ou Web3Forms) : variable PUBLIC_, jamais de valeur dans le dépôt. */
 export const web3formsKey: string = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
 /** Une clé Web3Forms suffit : l'adresse d'envoi est alors connue. */

@@ -3,7 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { defaultLang, languages, localizedUrl, useTranslations, type Lang } from '../i18n/utils';
-import { SITE_NAME } from './site';
+import { SITE_NAME, founder } from './site';
 
 export interface Crumb {
   name: string;
@@ -37,6 +37,7 @@ export function organizationNode(): JsonLdNode {
     url: siteRoot(),
     logo: { '@type': 'ImageObject', url: absoluteUrl(`${import.meta.env.BASE_URL}icons/icon-512.png`), width: 512, height: 512 },
     description: useTranslations(defaultLang)('site.description'),
+    founder: { '@type': 'Person', name: founder.name, url: founder.portfolio, sameAs: [founder.linkedin, founder.github] },
   };
 }
 

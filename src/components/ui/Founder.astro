@@ -1,0 +1,43 @@
+---
+// Photo du fondateur : déposer UN fichier dans src/assets/images/profile/ (jpg, png ou webp, portrait, 800 px ou plus).
+// En attendant, un cadre avec le losange tient la place : jamais la photo d'une autre personne.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import dark from '../../assets/brand/corporate-sombre.svg';
+import light from '../../assets/brand/corporate-clair.svg';
+import { founder } from '../../utils/site';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/profile/*.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(files)[0]?.default;
+const links = [
+  { label: t('about.founder.portfolio'), href: founder.portfolio },
+  { label: 'LinkedIn', href: founder.linkedin },
+  { label: 'GitHub', href: founder.github },
+].filter((link) => link.href);
+---
+
+<section class="wrap grid items-center gap-10 py-20 sm:grid-cols-[15rem_1fr] md:py-28 lg:gap-16" aria-labelledby="about-founder">
+  {photo ? (
+    <Image src={photo} alt={founder.name} width={480} height={600} fit="cover" class="aspect-[4/5] w-60 object-cover" />
+  ) : (
+    <div class="grid aspect-[4/5] w-60 place-content-center justify-items-center gap-4 border border-line bg-surface">
+      <img src={dark.src} width="96" height="96" alt="" class="only-dark" />
+      <img src={light.src} width="96" height="96" alt="" class="only-light" />
+      <span class="text-sm text-muted">{t('about.founder.photo')}</span>
+    </div>
+  )}
+  <div>
+    <h2 id="about-founder" class="text-xl text-ice">{t('about.founder.title')}</h2>
+    <p class="mt-3 font-display text-4xl md:text-5xl">{founder.name}</p>
+    <p class="mt-5 max-w-2xl text-lg text-muted">{t('about.founder.text')}</p>
+    <ul class="mt-6 flex flex-wrap gap-3">
+      {links.map(({ label, href }) => (
+        <li><a href={href} rel="me noopener" class="inline-flex min-h-11 items-center rounded-full border border-ink/40 px-5 text-sm font-semibold transition hover:bg-ink hover:text-bg">{label}</a></li>
+      ))}
+    </ul>
+  </div>
+</section>

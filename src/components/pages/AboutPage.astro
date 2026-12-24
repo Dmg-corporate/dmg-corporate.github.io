@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CallToAction from '../ui/CallToAction.astro';
+import Founder from '../ui/Founder.astro';
 import MissionGrid from '../ui/MissionGrid.astro';
 import PageHeader from '../ui/PageHeader.astro';
 import Photo from '../ui/Photo.astro';
@@ -39,11 +40,7 @@ const blocks = ['role', 'name'] as const;
     </div>
   </section>
 
-  <section class="wrap py-20 md:py-28" aria-labelledby="about-founder">
-    <h2 id="about-founder" class="text-xl text-ice">{t('about.founder.title')}</h2>
-    <p class="mt-3 font-display text-4xl md:text-5xl">{t('about.founder.name')}</p>
-    <p class="mt-5 max-w-2xl text-lg text-muted">{t('about.founder.text')}</p>
-  </section>
+  <Founder lang={lang} />
 
   <CallToAction lang={lang} />
 </BaseLayout>

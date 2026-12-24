@@ -108,7 +108,7 @@ html[data-js] .theme-toggle { display: inline-flex; }
     background: #0b1928; color: var(--color-ink);
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.25rem), 73% 100%, 50% calc(100% - 2.75rem), 27% 100%, 0 calc(100% - 1.25rem));
   }
-  .fracture-home .fracture-img { height: 31rem; clip-path: none; }
+  .fracture-home .fracture-img { height: 31rem; clip-path: none; object-position: 54% 50%; }
   .fracture-home::before { content: ""; position: absolute; inset: 0 0 auto; height: 31.1rem; background: linear-gradient(rgb(11 25 40 / 0) 30%, rgb(11 25 40 / 0.82) 60%, #0b1928 96%); }
   .fracture-home .fracture-text { position: relative; margin-top: -14.5rem; padding-block: 0 5rem; }
   .fracture-text { padding-block: 1.75rem 3rem; }
