@@ -18,7 +18,7 @@ export const address = {
 export const postalAddress = { streetAddress: 'Houéyiho', addressLocality: 'Cotonou', addressRegion: 'Littoral', addressCountry: 'BJ' } as const;
 
 /** Contenu de la balise de validation de Google Search Console (attribut `content`). Vide = balise absente. */
-export const googleVerification: string = '';
+export const googleVerification: string = 'KY309M4BqNqL5ep4Mc9OXMX8JgfsDZXdA0enADiv_1M';
 
 // Fondateur : liens publics repris de son portfolio. Vide = lien masqué.
 export const founder = {
