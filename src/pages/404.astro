@@ -1,25 +1,66 @@
 ---
-// GitHub Pages ne sert qu'un seul /404.html : page bilingue, hors index.
+// GitHub Pages ne sert qu'un seul /404.html pour toutes les adresses inconnues : page bilingue, hors index.
+// Le script renvoie les adresses sans langue (/about, /contact) ou en majuscules vers la bonne page,
+// et n'affiche que la langue du visiteur. Sans JavaScript, les deux langues restent visibles.
+import { createHash } from 'node:crypto';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
-import { useTranslations, localizedPath, languages } from '../i18n/utils';
+import { useTranslations, localizedPath, type Lang } from '../i18n/utils';
 
-const lang = 'en';
-const t = useTranslations(lang);
+const shown: Lang[] = ['fr', 'en'];
+const links = [
+  { key: 'nav.about', path: 'about/' },
+  { key: 'nav.investments', path: 'investments/' },
+  { key: 'nav.entities', path: 'entities/' },
+  { key: 'nav.news', path: 'news/' },
+  { key: 'nav.contact', path: 'contact/' },
+] as const;
+// Première partie de l'adresse => page du site. Les mots français mènent aussi à la bonne page.
+const sections = {
+  about: 'about', investments: 'investments', partners: 'partners', entities: 'entities', news: 'news', contact: 'contact', legal: 'legal', privacy: 'privacy',
+  'a-propos': 'about', investissements: 'investments', partenaires: 'partners', entites: 'entities', actualites: 'news', 'mentions-legales': 'legal', confidentialite: 'privacy',
+};
+const base = import.meta.env.BASE_URL;
+// Une adresse qui a déjà sa langue n'est jamais renvoyée vers elle-même : pas de boucle possible.
+const script = `(function () {
+  var base = ${JSON.stringify(base)}, sections = ${JSON.stringify(sections)};
+  var path = location.pathname.slice(base.length).toLowerCase();
+  var parts = path.split('/').filter(Boolean);
+  var inLang = parts[0] === 'fr' || parts[0] === 'en';
+  var lang = inLang ? parts[0] : (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+  var page = parts[inLang ? 1 : 0];
+  var known = page !== undefined && Object.prototype.hasOwnProperty.call(sections, page) ? sections[page] : '';
+  var target = known ? base + [lang, known].concat(parts.slice(inLang ? 2 : 1)).join('/') + '/' : '';
+  if (target && target !== location.pathname && target !== location.pathname + '/') { location.replace(target + location.search + location.hash); return; }
+  document.documentElement.setAttribute('data-notfound', lang);
+})();`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(script).digest('base64')}`);
+const t = useTranslations('fr');
 ---
 
-<BaseLayout title={`${t('notfound.title')} | 404`} description={t('notfound.text')} lang={lang} noindex>
-  <section class="mx-auto max-w-3xl px-6 py-24 text-center">
-    <p class="text-sm text-muted">404</p>
-    <h1 class="mt-3 text-4xl"><span lang="en">Page not found</span> · <span lang="fr">Page introuvable</span></h1>
-    <p class="mt-4 text-muted">
-      <span lang="en">{useTranslations('en')('notfound.text')}</span><br />
-      <span lang="fr">{useTranslations('fr')('notfound.text')}</span>
-    </p>
-    <div class="mt-8 flex justify-center gap-4">
-      {languages.map((code) => (
-        <span lang={code}><Button href={localizedPath(code)}>{useTranslations(code)('notfound.back')}</Button></span>
-      ))}
-    </div>
+<BaseLayout title={`${t('notfound.title')} | DMG Corporate`} description={t('notfound.text')} lang="fr" noindex>
+  <script is:inline set:html={script} />
+  <section class="wrap py-24 text-center md:py-32">
+    <p class="font-display text-7xl text-ice md:text-8xl">404</p>
+    {shown.map((code) => {
+      const tr = useTranslations(code);
+      return (
+        <div lang={code} class:list={['mt-6', `notfound-${code}`]}>
+          <h1 class="text-4xl md:text-5xl">{tr('notfound.title')}</h1>
+          <p class="mx-auto mt-4 max-w-xl text-lg text-muted">{tr('notfound.text')}</p>
+          <div class="mt-8"><Button href={localizedPath(code)} variant="primary">{tr('notfound.back')}</Button></div>
+          <ul class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {links.map(({ key, path }) => (
+              <li><a href={localizedPath(code, path)} hreflang={code} class="inline-flex min-h-11 items-center underline underline-offset-4">{tr(key)}</a></li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
   </section>
 </BaseLayout>
+
+<style is:global>
+  html[data-notfound='fr'] .notfound-en,
+  html[data-notfound='en'] .notfound-fr { display: none; }
+</style>
