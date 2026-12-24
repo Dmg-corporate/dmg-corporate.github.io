@@ -1,0 +1,22 @@
+---
+// Bouton d'arrêt du défilement : agit sur la section parente marquée data-marquee-section.
+import { useTranslations, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+
+<button type="button" data-marquee-toggle data-play={t('marquee.play')} data-pause={t('marquee.pause')} class="marquee-toggle min-h-11 rounded-full border border-ink/40 px-5 text-sm transition hover:bg-ink hover:text-bg">{t('marquee.pause')}</button>
+
+<style>
+  .marquee-toggle { display: none; }
+  :global(html[data-js]:not([data-motion='reduced'])) .marquee-toggle { display: inline-block; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-marquee-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const paused = button.closest('[data-marquee-section]')?.toggleAttribute('data-paused');
+      button.textContent = (paused ? button.dataset.play : button.dataset.pause) ?? '';
+    });
+  });
+</script>

@@ -17,6 +17,7 @@ export const pageLinks: PageLink[] = [
   { label: 'nav.home', path: '', area: 'main', ready: true },
   { label: 'nav.about', path: 'about/', area: 'main', ready: true },
   { label: 'nav.investments', path: 'investments/', area: 'main', ready: true },
+  { label: 'nav.partners', path: 'partners/', area: 'main', ready: true },
   { label: 'nav.entities', path: 'entities/', area: 'main', ready: true },
   { label: 'nav.entityAi', path: 'entities/ai/', area: 'sub', ready: true },
   { label: 'nav.entityFondation', path: 'entities/foundation/', area: 'sub', ready: true },

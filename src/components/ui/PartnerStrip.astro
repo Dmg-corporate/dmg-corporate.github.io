@@ -1,0 +1,31 @@
+---
+// Logos des partenaires et participations, défilants (data/portfolio.ts).
+// Tant que la liste est vide : des emplacements libres, sans aucun nom inventé.
+import { Image } from 'astro:assets';
+import Marquee from './Marquee.astro';
+import { portfolio } from '../../data/portfolio';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+// La ligne doit remplir l'écran : on répète les logos s'il y en a peu.
+const FILL = 8;
+const repeat = portfolio.length > 0 ? Math.ceil(FILL / portfolio.length) : 0;
+const tile = 'grid h-32 w-56 place-content-center justify-items-center gap-2 border border-line bg-surface px-5 text-center';
+---
+
+<Marquee>
+  {portfolio.length > 0
+    ? Array.from({ length: repeat }, (_, round) => portfolio.map((item) => (
+        <li class={tile} aria-hidden={round > 0 ? 'true' : undefined}>
+          {item.logo ? <Image src={item.logo} alt={item.name} height={56} class="h-14 w-auto object-contain" /> : <span class="font-display text-2xl">{item.name}</span>}
+        </li>
+      )))
+    : Array.from({ length: FILL }, (_, index) => (
+        <li class={tile} aria-hidden={index > 0 ? 'true' : undefined}>
+          <svg width="34" height="34" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" aria-hidden="true" class="text-ice"><path d="M100 12 188 100 100 188 12 100ZM100 12l12 48-24 40 24 40-12 48" /></svg>
+          <span class="text-sm text-muted">{t('partners.slot')}</span>
+        </li>
+      ))}
+</Marquee>

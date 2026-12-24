@@ -2,10 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CallToAction from '../ui/CallToAction.astro';
 import Button from '../ui/Button.astro';
-import Portfolio from '../ui/Portfolio.astro';
 import PageHeader from '../ui/PageHeader.astro';
 import Photo from '../ui/Photo.astro';
-import { portfolio } from '../../data/portfolio';
 import { localizedPath, useTranslations, type Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
@@ -35,12 +33,13 @@ const blocks = [
 
   <section class="wrap pb-20 md:pb-28" aria-labelledby="investments-list">
     <h2 id="investments-list" class="text-3xl md:text-4xl">{t('investments.list.title')}</h2>
-    {portfolio.length > 0 ? <Portfolio lang={lang} /> : (
-      <div class="mt-6 grid items-center gap-8 border-y border-line py-10 md:grid-cols-[1fr_auto]">
-        <p class="max-w-prose text-lg text-muted">{t('investments.list.text')}</p>
+    <div class="mt-6 grid items-center gap-8 border-y border-line py-10 md:grid-cols-[1fr_auto]">
+      <p class="max-w-prose text-lg text-muted">{t('investments.list.text')}</p>
+      <div class="flex flex-wrap gap-3">
         <Button href={localizedPath(lang, 'contact/')} variant="primary">{t('investments.list.cta')}</Button>
+        <Button href={localizedPath(lang, 'partners/')}>{t('partners.link')}</Button>
       </div>
-    )}
+    </div>
   </section>
 
   <CallToAction lang={lang} />

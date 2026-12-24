@@ -1,6 +1,7 @@
 ---
-// Activités en ligne, avec défilement automatique. Il s'arrête au survol, au clavier et avec le bouton ;
-// animations réduites ou sans CSS animé : la ligne se fait défiler à la main. La copie est masquée aux lecteurs d'écran.
+// Activités du groupe, en ligne et défilantes.
+import Marquee from './Marquee.astro';
+import MarqueeToggle from './MarqueeToggle.astro';
 import Photo from './Photo.astro';
 import { localizedPath, useTranslations, type Lang } from '../../i18n/utils';
 import type { PhotoId } from '../../data/photos';
@@ -10,7 +11,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const items = [
   { id: 'invest', photo: 'city', path: 'investments/' },
-  { id: 'partner', photo: 'agreement', path: 'investments/' },
+  { id: 'partner', photo: 'agreement', path: 'partners/' },
   { id: 'ai', photo: 'expert', path: 'entities/ai/' },
   { id: 'automation', photo: 'reading', path: 'entities/ai/' },
   { id: 'education', photo: 'students', path: 'entities/foundation/' },
@@ -18,50 +19,20 @@ const items = [
 ] as const satisfies readonly { id: string; photo: PhotoId; path: string }[];
 ---
 
-<section class="activities py-20 md:py-28" aria-labelledby="home-activities" data-activities>
+<section class="py-20 md:py-28" aria-labelledby="home-activities" data-marquee-section>
   <div class="wrap flex flex-wrap items-center justify-between gap-4">
     <h2 id="home-activities" class="text-4xl md:text-5xl">{t('home.activities.title')}</h2>
-    <button type="button" data-activities-toggle data-play={t('home.activities.play')} data-pause={t('home.activities.pause')} class="activities-toggle min-h-11 rounded-full border border-ink/40 px-5 text-sm transition hover:bg-ink hover:text-bg">{t('home.activities.pause')}</button>
+    <MarqueeToggle lang={lang} />
   </div>
-  <div class="activities-window mt-10">
-    <div class="activities-track">
-      {[false, true].map((copy) => (
-        <ul class:list={['activities-list', copy && 'activities-copy']} role="list" aria-hidden={copy ? 'true' : undefined} inert={copy || undefined}>
-          {items.map(({ id, photo, path }) => (
-            <li class="activity">
-              <Photo lang={lang} photo={photo} class="aspect-[4/3]" />
-              <h3 class="mt-4 text-2xl"><a href={localizedPath(lang, path)} class="after:absolute after:inset-0">{t(`activity.${id}.title`)}</a></h3>
-              <p class="mt-1 text-muted">{t(`activity.${id}.text`)}</p>
-            </li>
-          ))}
-        </ul>
+  <div class="mt-10">
+    <Marquee duration="slow">
+      {items.map(({ id, photo, path }) => (
+        <li class="relative w-[min(72vw,21rem)]">
+          <Photo lang={lang} photo={photo} class="aspect-[4/3]" />
+          <h3 class="mt-4 text-2xl"><a href={localizedPath(lang, path)} class="after:absolute after:inset-0">{t(`activity.${id}.title`)}</a></h3>
+          <p class="mt-1 text-muted">{t(`activity.${id}.text`)}</p>
+        </li>
       ))}
-    </div>
+    </Marquee>
   </div>
 </section>
-
-<style>
-  .activities-window { overflow: hidden; }
-  .activities-track { display: flex; width: max-content; animation: defile 60s linear infinite; }
-  .activities-list { display: flex; flex: none; gap: 1.5rem; padding-right: 1.5rem; }
-  .activity { position: relative; width: min(72vw, 21rem); }
-  .activities-window:hover .activities-track,
-  .activities-window:focus-within .activities-track,
-  [data-paused] .activities-track { animation-play-state: paused; }
-  .activities-toggle { display: none; }
-  :global(html[data-js]) .activities-toggle { display: inline-block; }
-  /* Animations réduites : ligne fixe, à faire défiler à la main. */
-  :global(html[data-motion='reduced']) .activities-window { overflow-x: auto; padding-inline: 1.5rem; }
-  :global(html[data-motion='reduced']) .activities-track { animation: none !important; }
-  :global(html[data-motion='reduced']) :is(.activities-copy, .activities-toggle) { display: none; }
-  @keyframes defile { to { transform: translateX(-50%); } }
-</style>
-
-<script>
-  const section = document.querySelector<HTMLElement>('[data-activities]');
-  const button = section?.querySelector<HTMLButtonElement>('[data-activities-toggle]');
-  button?.addEventListener('click', () => {
-    const paused = section!.toggleAttribute('data-paused');
-    button.textContent = (paused ? button.dataset.play : button.dataset.pause) ?? '';
-  });
-</script>

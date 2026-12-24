@@ -4,9 +4,9 @@ import Button from './Button.astro';
 import CallToAction from './CallToAction.astro';
 import EntityCards from './EntityCards.astro';
 import Photo from './Photo.astro';
-import Portfolio from './Portfolio.astro';
+import MarqueeToggle from './MarqueeToggle.astro';
+import PartnerStrip from './PartnerStrip.astro';
 import ArticleCard from '../news/ArticleCard.astro';
-import { portfolio } from '../../data/portfolio';
 import { isReady } from '../../i18n/nav';
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
 import { getNews } from '../../utils/content';
@@ -36,12 +36,13 @@ const news = isReady('news/') ? (await getNews(lang)).slice(0, 3) : [];
   <Photo lang={lang} photo="discussion" class="h-72 object-[75%_50%] md:h-[28rem]" />
 </section>
 
-{portfolio.length > 0 && (
-  <section class="wrap pb-20 md:pb-28" aria-labelledby="home-portfolio">
-    <h2 id="home-portfolio" class="text-4xl md:text-5xl">{t('investments.list.title')}</h2>
-    <Portfolio lang={lang} />
-  </section>
-)}
+<section class="pb-20 md:pb-28" aria-labelledby="home-partners" data-marquee-section>
+  <div class="wrap flex flex-wrap items-center justify-between gap-4">
+    <h2 id="home-partners" class="text-4xl md:text-5xl">{t('partners.list.title')}</h2>
+    <div class="flex flex-wrap gap-3"><Button href={localizedPath(lang, 'partners/')}>{t('partners.link')}</Button><MarqueeToggle lang={lang} /></div>
+  </div>
+  <div class="mt-10"><PartnerStrip lang={lang} /></div>
+</section>
 
 {news.length > 0 && (
   <section class="wrap pb-20 md:pb-28" aria-labelledby="home-news">

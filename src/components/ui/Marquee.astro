@@ -1,0 +1,28 @@
+---
+// Ligne qui défile toute seule. Elle s'arrête au survol, au clavier et avec le bouton (MarqueeToggle).
+// Animations réduites : ligne fixe, à faire défiler à la main. La copie est masquée aux lecteurs d'écran.
+interface Props { duration?: 'slow' | 'normal' }
+const { duration = 'normal' } = Astro.props;
+const items = await Astro.slots.render('default');
+---
+
+<div class:list={['marquee', `marquee-${duration}`]}>
+  <div class="marquee-track">
+    <ul class="marquee-list" role="list" set:html={items} />
+    <ul class="marquee-list marquee-copy" role="list" aria-hidden="true" inert set:html={items} />
+  </div>
+</div>
+
+<style>
+  .marquee { overflow: hidden; }
+  .marquee-track { display: flex; width: max-content; animation: defile 40s linear infinite; }
+  .marquee-slow .marquee-track { animation-duration: 60s; }
+  .marquee-list { display: flex; flex: none; gap: 1.5rem; padding-right: 1.5rem; }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track,
+  :global([data-paused]) .marquee-track { animation-play-state: paused; }
+  :global(html[data-motion='reduced']) .marquee { overflow-x: auto; padding-inline: 1.5rem; }
+  :global(html[data-motion='reduced']) .marquee-track { animation: none !important; }
+  :global(html[data-motion='reduced']) .marquee-copy { display: none; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+</style>

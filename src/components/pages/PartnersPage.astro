@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CallToAction from '../ui/CallToAction.astro';
+import MarqueeToggle from '../ui/MarqueeToggle.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import PartnerStrip from '../ui/PartnerStrip.astro';
+import Photo from '../ui/Photo.astro';
+import { portfolio } from '../../data/portfolio';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const groups = (['partner', 'stake'] as const).map((kind) => ({ kind, items: portfolio.filter((item) => item.kind === kind) })).filter(({ items }) => items.length > 0);
+---
+
+<BaseLayout title={t('partners.title')} description={t('partners.description')} lang={lang} path="partners/" breadcrumbs={[{ name: t('nav.partners'), path: 'partners/' }]}>
+  <PageHeader lang={lang} photo="encounter" id="partners-title" title={t('partners.heading')} intro={t('partners.intro')} />
+
+  <section class="py-20 md:py-28" aria-labelledby="partners-list" data-marquee-section>
+    <div class="wrap flex flex-wrap items-center justify-between gap-4">
+      <h2 id="partners-list" class="text-4xl md:text-5xl">{t('partners.list.title')}</h2>
+      <MarqueeToggle lang={lang} />
+    </div>
+    {portfolio.length === 0 && <p class="wrap mt-4 text-lg text-muted">{t('partners.list.empty')}</p>}
+    <div class="mt-10"><PartnerStrip lang={lang} /></div>
+    {groups.map(({ kind, items }) => (
+      <div class="wrap mt-16">
+        <h3 class="text-3xl">{t(`partners.${kind}`)}</h3>
+        <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4" role="list">
+          {items.map((item) => (
+            <li class="border-t border-line pt-5">
+              <h4 class="font-display text-2xl">{item.name}</h4>
+              <p class="mt-2 text-muted">{item.text[lang]}</p>
+              {item.website && <a href={item.website} class="mt-3 inline-block underline underline-offset-4">{t('partners.visit')}<span class="sr-only"> : {item.name}</span></a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap grid items-center gap-10 pb-20 md:grid-cols-2 md:pb-28 lg:gap-20" aria-labelledby="partners-why">
+    <Photo lang={lang} photo="agreement" class="h-72 md:h-[26rem]" />
+    <div>
+      <h2 id="partners-why" class="text-4xl md:text-5xl">{t('partners.why.title')}</h2>
+      <p class="mt-5 max-w-prose text-lg text-muted">{t('partners.why.text')}</p>
+    </div>
+  </section>
+  <CallToAction lang={lang} />
+</BaseLayout>

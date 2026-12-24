@@ -10,5 +10,5 @@ export interface PortfolioItem {
 }
 
 // Participations et partenaires RÉELS et annoncés seulement, avec leur accord pour le nom et le logo.
-// Vide : la page Investissements affiche un message d'attente et l'accueil n'affiche pas la section.
+// Vide : la ligne défilante montre des emplacements libres.
 export const portfolio: readonly PortfolioItem[] = [];
