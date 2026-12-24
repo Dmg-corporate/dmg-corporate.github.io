@@ -7,11 +7,11 @@ const t = useTranslations(Astro.props.lang);
 const missions = ['finance', 'invest', 'ai', 'social'] as const;
 ---
 
-<ul class="mt-6" role="list">
+<ul class="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4" role="list">
   {missions.map((id) => (
-    <li class="grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+    <li class="border-t border-line pt-5">
       <h3 class="text-3xl text-ice">{t(`mission.${id}.title`)}</h3>
-      <p class="text-muted">{t(`mission.${id}.text`)}</p>
+      <p class="mt-2 text-muted">{t(`mission.${id}.text`)}</p>
     </li>
   ))}
 </ul>

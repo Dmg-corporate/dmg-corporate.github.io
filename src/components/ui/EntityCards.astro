@@ -1,0 +1,36 @@
+---
+// Les entités côte à côte ; toute la carte ouvre la page dédiée. Sert à l'accueil et à la page « Nos entités ».
+import EntitySymbol from './EntitySymbol.astro';
+import Photo from './Photo.astro';
+import { entities } from '../../data/entities';
+import { localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang; level?: 'h2' | 'h3' }
+const { lang, level: Heading = 'h3' } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ul class="entity-cards" role="list">
+  {entities.map(({ id, path, cover }) => (
+    <li class="entity-card">
+      <Photo lang={lang} photo={cover} class="aspect-[4/3]" />
+      <div class="entity-card-text">
+        <EntitySymbol id={id} size={64} />
+        <div>
+          <Heading class="text-2xl md:text-3xl"><a href={localizedPath(lang, path)} class="after:absolute after:inset-0">{t(`entities.${id}.name`)}</a></Heading>
+          <p class="mt-1 text-ice">{t(`entities.${id}.role`)}</p>
+          <p class="mt-3 text-muted">{t(`entities.${id}.text`)}</p>
+          <p class="mt-3 font-semibold underline underline-offset-4" aria-hidden="true">{t('home.entities.link')}</p>
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .entity-cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 4vw, 3rem); }
+  .entity-card { position: relative; }
+  .entity-card-text { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin-top: 1.25rem; }
+  .entity-card-text > div { flex: 1 1 14rem; min-width: 0; }
+  @media (max-width: 639.98px) { .entity-card-text > div { flex-basis: 100%; } }
+</style>

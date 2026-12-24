@@ -1,0 +1,56 @@
+---
+// Page dédiée d'une entité. Le bouton vers son propre site apparaît quand `website` est rempli (data/entities.ts).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../ui/Button.astro';
+import CallToAction from '../ui/CallToAction.astro';
+import EntitySymbol from '../ui/EntitySymbol.astro';
+import Fracture from '../ui/Fracture.astro';
+import Photo from '../ui/Photo.astro';
+import { entities, type EntityId } from '../../data/entities';
+import { localizedPath, useTranslations, type Lang, type TranslationKey } from '../../i18n/utils';
+
+interface Props { lang: Lang; id: EntityId }
+const { lang, id } = Astro.props;
+const t = useTranslations(lang);
+const entity = entities.find((item) => item.id === id)!;
+const p = (key: string): string => t(`${entity.page}.${key}` as TranslationKey);
+const name = t(`entities.${id}.name`);
+---
+
+<BaseLayout title={p('title')} description={p('description')} lang={lang} path={entity.path} breadcrumbs={[{ name: t('nav.entities'), path: 'entities/' }, { name, path: entity.path }]}>
+  <Fracture lang={lang} photo={entity.cover}>
+    <a href={localizedPath(lang, 'entities/')} class="inline-block py-2 text-sm text-ice underline underline-offset-4">{t('entities.back')}</a>
+    <div class="mt-4 flex items-center gap-4">
+      <EntitySymbol id={id} size={72} />
+      <h1 class="text-4xl md:text-5xl">{name}</h1>
+    </div>
+    <p class="mt-5 text-lg text-muted">{p('lead')}</p>
+    <p class="mt-4 text-sm text-ice">{t('entities.status')}</p>
+    {entity.website && <div class="mt-6"><Button href={entity.website} variant="primary">{t('entities.website')}</Button></div>}
+  </Fracture>
+
+  <section class="wrap py-20 md:py-28" aria-labelledby="entity-activities">
+    <h2 id="entity-activities" class="text-4xl md:text-5xl">{t('entities.activities')}</h2>
+    <ul class:list={['mt-10 grid gap-10', entity.activities.length === 3 ? 'md:grid-cols-3 md:gap-8' : 'sm:grid-cols-2']} role="list">
+      {entity.activities.map(({ id: key, photo }) => (
+        <li>
+          <Photo lang={lang} photo={photo} class="aspect-[4/3]" />
+          <h3 class="mt-5 text-3xl">{p(`${key}.title`)}</h3>
+          <p class="mt-2 max-w-prose text-muted">{p(`${key}.text`)}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="night" aria-labelledby="entity-more">
+    <div class="wrap grid items-center gap-10 py-20 md:grid-cols-2 md:py-28 lg:gap-20">
+      <div>
+        <h2 id="entity-more" class="text-4xl md:text-5xl">{p('more.title')}</h2>
+        <p class="mt-5 max-w-prose text-lg text-muted">{p('more.text')}</p>
+      </div>
+      <Photo lang={lang} photo={entity.more} class="h-72 object-[50%_60%] md:h-[26rem]" />
+    </div>
+  </section>
+
+  <CallToAction lang={lang} />
+</BaseLayout>

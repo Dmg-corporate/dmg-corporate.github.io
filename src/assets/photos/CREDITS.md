@@ -18,3 +18,8 @@ Photos d'illustration, téléchargées le 24/12/2026. Les personnes photographi�
 | enseignant.jpg | THEO LORDSON | [Pexels](https://www.pexels.com/photo/40807445/) | [Licence Pexels](https://www.pexels.com/license/) |
 | appel.jpg | Christina @ wocintechchat.com M | [Unsplash](https://unsplash.com/photos/woman-using-laptop-computer-VOYQEi3uv70) | [Licence Unsplash](https://unsplash.com/license) |
 | lecture.jpg | Daniel Thomas | [Unsplash](https://unsplash.com/photos/woman-using-laptop-in-workspace-HA-0i0E7sq4) | [Licence Unsplash](https://unsplash.com/license) |
+| entraide.jpg | PICHA Stock | [Pexels](https://www.pexels.com/photo/3894375/) | [Licence Pexels](https://www.pexels.com/license/) |
+| etudiants.jpg | Tosin Olowoleni | [Pexels](https://www.pexels.com/photo/34162714/) | [Licence Pexels](https://www.pexels.com/license/) |
+| accord.jpg | Robert Simukonda | [Pexels](https://www.pexels.com/photo/13116381/) | [Licence Pexels](https://www.pexels.com/license/) |
+| experte.jpg | Christina @ wocintechchat.com M | [Unsplash](https://unsplash.com/photos/smiling-woman-50TkCaP8M3A) | [Licence Unsplash](https://unsplash.com/license) |
+| ecole.jpg | Emmanuel Ikwuegbu | [Unsplash](https://unsplash.com/photos/a-woman-standing-in-front-of-a-group-of-children-VC6MGt9ZoBA) | [Licence Unsplash](https://unsplash.com/license) |
