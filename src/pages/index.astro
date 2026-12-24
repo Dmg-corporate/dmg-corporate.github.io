@@ -5,7 +5,7 @@
 import '../styles/global.css';
 import { createHash } from 'node:crypto';
 import { localizedPath, localizedUrl, useTranslations } from '../i18n/utils';
-import { SITE_NAME } from '../utils/site';
+import { SITE_NAME, googleVerification } from '../utils/site';
 import JsonLd from '../components/seo/JsonLd.astro';
 import Logo from '../components/ui/Logo.astro';
 import { absoluteUrl, organizationNode, rootSiteNode } from '../utils/seo';
@@ -31,6 +31,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(redirectScript
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={localizedUrl('en')} />
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />

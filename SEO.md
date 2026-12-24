@@ -1,6 +1,6 @@
 # SEO de DMG Corporate
 
-État au 24 décembre 2026. Le site n'est pas en ligne : rien n'est encore visible sur Google.
+État au 24 décembre 2026. Le site est en ligne sur https://dmg-corporate.github.io, pas encore déclaré à Google.
 
 ## Contrôler le site
 
@@ -20,10 +20,10 @@ npm run seo
 | --- | --- |
 | Titre et description propres à chaque page | Vérifié |
 | Un seul grand titre (h1), sous-titres dans l'ordre | Vérifié |
-| Texte alternatif et dimensions des images | Vérifié |
+| Texte alternatif et dimensions de toutes les images, logos compris | Vérifié |
 | Adresse officielle (canonical) et versions français / anglais (hreflang) | Vérifié |
 | Aperçu lors d'un partage (Open Graph, Twitter) | Vérifié |
-| Données structurées : organisation, fondateur, fil d'Ariane, articles | Présentes et lisibles |
+| Données structurées : organisation (adresse, contact), fondateur, fil d'Ariane, articles | Présentes et lisibles |
 | Liens et ancres internes | Aucun lien cassé |
 | Plan du site : 32 pages, `robots.txt` ouvert | Vérifié |
 | GEO, pour les moteurs d'IA : `llms.txt`, définitions claires, sources citées | En place |
@@ -39,10 +39,10 @@ Les huit pages de catégorie des actualités restent hors de Google (`noindex`) 
 
 Aucun volume de recherche n'a été mesuré.
 
-## À faire à la mise en ligne
+## À faire maintenant que le site est en ligne
 
-1. Mettre le vrai nom de domaine dans `src/utils/domain.ts`. Les adresses actuelles sont provisoires.
-2. Compléter les mentions légales et le contact.
+1. Coller le code de Google Search Console dans `googleVerification` (`src/utils/site.ts`).
+2. Ajouter l'e-mail de contact et activer le formulaire.
 3. Déclarer le site dans Google Search Console et Bing Webmaster Tools, puis envoyer le plan du site.
 4. Tester en ligne : PageSpeed Insights (vitesse), test des résultats enrichis de Google, aperçu de partage LinkedIn.
 5. Relier le site depuis le portfolio et LinkedIn.

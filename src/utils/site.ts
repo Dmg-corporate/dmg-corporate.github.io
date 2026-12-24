@@ -14,6 +14,12 @@ export const address = {
   en: 'Houéyiho, Cotonou, Littoral Department, Benin',
 } as const;
 
+/** La même adresse, découpée pour les données structurées. */
+export const postalAddress = { streetAddress: 'Houéyiho', addressLocality: 'Cotonou', addressRegion: 'Littoral', addressCountry: 'BJ' } as const;
+
+/** Contenu de la balise de validation de Google Search Console (attribut `content`). Vide = balise absente. */
+export const googleVerification: string = '';
+
 // Fondateur : liens publics repris de son portfolio. Vide = lien masqué.
 export const founder = {
   name: 'Wesley Domingo',

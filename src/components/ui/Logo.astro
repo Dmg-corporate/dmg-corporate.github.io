@@ -1,14 +1,14 @@
 ---
 // Logo horizontal DMG Corporate : losange (SVG) + nom en Cormorant Garamond.
 // Suit le mode clair ou sombre. Losange simplifié : lisible jusqu'à 48 px (LISEZ-MOI.txt des logos).
-// Décoratif : le lien qui l'entoure porte le nom accessible.
+// Masqué aux lecteurs d'écran (le lien porte déjà le nom) ; l'alt sert aux moteurs et si l'image ne charge pas.
 import dark from '../../assets/brand/corporate-simplifie-sombre.svg';
 import light from '../../assets/brand/corporate-simplifie-clair.svg';
 ---
 
 <span class="logo" aria-hidden="true">
-  <img src={dark.src} width="40" height="40" alt="" class="only-dark" />
-  <img src={light.src} width="40" height="40" alt="" class="only-light" />
+  <img src={dark.src} width="40" height="40" alt="Logo DMG Corporate" class="only-dark" />
+  <img src={light.src} width="40" height="40" alt="Logo DMG Corporate" class="only-light" />
   <span class="logo-text"><span class="logo-name">DMG</span><span class="logo-sub">Corporate</span></span>
 </span>
 

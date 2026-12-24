@@ -3,7 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { defaultLang, languages, localizedUrl, useTranslations, type Lang } from '../i18n/utils';
-import { SITE_NAME, founder } from './site';
+import { SITE_NAME, contact, founder, postalAddress } from './site';
 
 export interface Crumb {
   name: string;
@@ -27,7 +27,7 @@ export const toJsonLd = (data: unknown): string => JSON.stringify(data).replace(
 
 const isoDate = (date: Date): string => date.toISOString().slice(0, 10);
 
-/** La holding : nom, adresse du site, logo et description. Ni pays, ni forme juridique, ni date : pas encore décidés. */
+/** La holding : nom, adresse du site, logo et description. Ni forme juridique, ni date : pas encore décidées. */
 export function organizationNode(): JsonLdNode {
   // Même nœud sur toutes les pages : aucune valeur ne dépend de la langue de la page.
   return {
@@ -37,6 +37,10 @@ export function organizationNode(): JsonLdNode {
     url: siteRoot(),
     logo: { '@type': 'ImageObject', url: absoluteUrl(`${import.meta.env.BASE_URL}icons/icon-512.png`), width: 512, height: 512 },
     description: useTranslations(defaultLang)('site.description'),
+    address: { '@type': 'PostalAddress', ...postalAddress },
+    ...(contact.whatsapp && {
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${contact.whatsapp}`, availableLanguage: [...languages] },
+    }),
     founder: { '@type': 'Person', name: founder.name, url: founder.portfolio, sameAs: [founder.linkedin, founder.github] },
   };
 }

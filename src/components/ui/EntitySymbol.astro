@@ -1,10 +1,13 @@
 ---
 // Losange d'une entité, en version claire et sombre : le CSS affiche celle du mode en cours.
+import { useTranslations } from '../../i18n/utils';
 import { entities, type EntityId } from '../../data/entities';
 interface Props { id: EntityId; size: number }
 const { id, size } = Astro.props;
 const { symbol } = entities.find((entity) => entity.id === id)!;
+// Le nom est écrit juste à côté : masqué aux lecteurs d'écran, l'alt sert aux moteurs.
+const alt = `Logo ${useTranslations('fr')(`entities.${id}.name`)}`;
 ---
 
-<img src={symbol.dark.src} width={size} height={size} alt="" loading="lazy" class="only-dark shrink-0" />
-<img src={symbol.light.src} width={size} height={size} alt="" loading="lazy" class="only-light shrink-0" />
+<img src={symbol.dark.src} width={size} height={size} alt={alt} aria-hidden="true" loading="lazy" class="only-dark shrink-0" />
+<img src={symbol.light.src} width={size} height={size} alt={alt} aria-hidden="true" loading="lazy" class="only-light shrink-0" />
