@@ -131,7 +131,9 @@ html[data-js] .theme-toggle { display: inline-flex; }
   .fracture-home .fracture-img { object-position: 6% 50%; }
   /* Fondu léger : la photo passe sous le texte et s'efface dans la couleur du fond (claire ou sombre). */
   .fracture-panel, .fracture-ice { display: block; position: absolute; inset: 0 0 -1px; z-index: -1; background: var(--color-bg); clip-path: polygon(0 0, 54% 0, 57% 27%, 51% 50%, 57% 73%, 54% 100%, 0 100%); }
-  .fracture-panel { background: linear-gradient(90deg, var(--color-bg) 39%, color-mix(in srgb, var(--color-bg) 55%, transparent) 57%); }
+  .fracture-panel { background: linear-gradient(90deg, var(--color-bg) 39%, color-mix(in srgb, var(--color-bg) 66%, transparent) 57%); }
+  .fracture-page .fracture-img { width: 56%; }
+  .fracture-page .fracture-panel { background: linear-gradient(90deg, var(--color-bg) 45%, color-mix(in srgb, var(--color-bg) 72%, transparent) 57%); }
   .fracture-ice { z-index: -2; opacity: 0.45; clip-path: polygon(0 0, 61% 0, 57% 27%, 57% 50%, 57% 73%, 59% 100%, 0 100%); }
   .fracture-line { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: none; stroke: var(--fracture); stroke-width: 4; stroke-linejoin: round; }
   .fracture-home .fracture-line { animation: trait 1.1s ease-out 0.15s backwards; }
