@@ -41,10 +41,10 @@ Aucun volume de recherche n'a été mesuré.
 
 ## À faire maintenant que le site est en ligne
 
-1. Coller le code de Google Search Console dans `googleVerification` (`src/utils/site.ts`).
+1. Fait le 24/12/2026 : site validé dans Google Search Console (ne pas retirer `googleVerification` de `src/utils/site.ts`), plans du site envoyés, indexation demandée pour huit pages. Vérifier après quelques jours que l'état des plans du site est passé à « Opération effectuée ».
 2. Ajouter l'e-mail de contact et activer le formulaire.
-3. Déclarer le site dans Google Search Console et Bing Webmaster Tools, puis envoyer le plan du site.
-4. Tester en ligne : PageSpeed Insights (vitesse), test des résultats enrichis de Google, aperçu de partage LinkedIn.
+3. Déclarer le site dans Bing Webmaster Tools.
+4. PageSpeed Insights : 100 sur 100 le 24/12/2026. Reste à tester : résultats enrichis de Google, aperçu de partage LinkedIn.
 5. Relier le site depuis le portfolio et LinkedIn.
 
 ## Revue de presse
