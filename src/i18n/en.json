@@ -175,5 +175,12 @@
   "partners.visit": "Visit the website",
   "partners.link": "See our partners",
   "partners.why.title": "Build a partnership",
-  "partners.why.text": "Capital, skills, technology or network: every partnership starts with a shared goal. Tell us about your company or project."
+  "partners.why.text": "Capital, skills, technology or network: every partnership starts with a shared goal. Tell us about your company or project.",
+  "news.categories": "News categories",
+  "news.category.all": "All",
+  "news.category.group": "The group",
+  "news.category.finance": "Markets and investment",
+  "news.category.world": "World economy",
+  "news.category.tech": "Technology and AI",
+  "news.category.impact": "Education and society"
 }

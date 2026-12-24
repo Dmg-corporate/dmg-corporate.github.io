@@ -1,0 +1,26 @@
+---
+// Filtre des actualités : une page par catégorie, donc il fonctionne sans JavaScript.
+import { localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+import { getNews } from '../../utils/content';
+import { newsCategories, type NewsCategory } from '../../data/news-categories';
+
+interface Props { lang: Lang; current?: NewsCategory }
+const { lang, current } = Astro.props;
+const t = useTranslations(lang);
+const entries = await getNews(lang);
+const used = newsCategories.filter((category) => entries.some((entry) => entry.data.category === category));
+const links = [
+  { label: t('news.category.all'), path: 'news/', active: current === undefined },
+  ...used.map((category) => ({ label: t(`news.category.${category}`), path: `news/category/${category}/`, active: current === category })),
+];
+---
+
+<nav aria-label={t('news.categories')}>
+  <ul class="flex flex-wrap gap-3" role="list">
+    {links.map(({ label, path, active }) => (
+      <li>
+        <a href={localizedPath(lang, path)} aria-current={active ? 'page' : undefined} class:list={['inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition', active ? 'border-ink bg-ink text-bg' : 'border-ink/40 hover:bg-ink hover:text-bg']}>{label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

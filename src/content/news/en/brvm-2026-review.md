@@ -2,6 +2,7 @@
 title: "BRVM: a strong 2026 despite a year-end pullback"
 description: "One week before the end of 2026, the BRVM Composite index is up nearly 38% for the year, after falling about 13% since the end of September."
 date: 2026-12-24
+category: finance
 tags: ["BRVM", "Markets"]
 language: en
 translationKey: brvm-2026

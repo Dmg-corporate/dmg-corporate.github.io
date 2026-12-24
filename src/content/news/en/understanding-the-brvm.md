@@ -2,6 +2,7 @@
 title: "Understanding the BRVM, one stock exchange for eight countries"
 description: "What the BRVM is, the countries it covers, what is traded there and the role of SGIs, the intermediaries through which orders are placed."
 date: 2026-12-23
+category: finance
 tags: ["BRVM", "Guide"]
 language: en
 translationKey: brvm-guide

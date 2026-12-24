@@ -2,6 +2,7 @@
 title: "BRVM : une forte hausse en 2026, malgré le repli de fin d'année"
 description: "À une semaine de la fin de 2026, l'indice BRVM Composite gagne près de 38 % sur l'année, après un repli d'environ 13 % depuis fin septembre."
 date: 2026-12-24
+category: finance
 tags: ["BRVM", "Marchés"]
 language: fr
 translationKey: brvm-2026

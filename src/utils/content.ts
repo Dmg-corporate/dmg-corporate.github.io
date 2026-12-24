@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { languages, type Lang } from '../i18n/utils';
+import { newsCategories } from '../data/news-categories';
 
 export type NewsEntry = CollectionEntry<'news'>;
 
@@ -17,6 +18,14 @@ export async function getNews(lang: Lang): Promise<NewsEntry[]> {
 /** `getStaticPaths` commun aux pages d'actualité des deux langues. */
 export async function newsStaticPaths(lang: Lang) {
   return (await getNews(lang)).map((entry) => ({ params: { slug: entrySlug(entry.id) }, props: { entry } }));
+}
+
+/** `getStaticPaths` des pages de catégorie : seulement celles qui ont au moins un article. */
+export async function categoryStaticPaths(lang: Lang) {
+  const entries = await getNews(lang);
+  return newsCategories
+    .filter((category) => entries.some((entry) => entry.data.category === category))
+    .map((category) => ({ params: { category }, props: { category } }));
 }
 
 /**

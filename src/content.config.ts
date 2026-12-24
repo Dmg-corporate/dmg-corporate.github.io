@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { newsCategories } from './data/news-categories';
 
 // Actualités : un fichier par langue (src/content/news/en/ et fr/). `translationKey` relie les deux
 // versions (même clé, langues différentes) pour le hreflang et le sélecteur de langue.
@@ -13,6 +14,7 @@ const news = defineCollection({
         description: z.string().min(1),
         date: z.coerce.date(),
         updated: z.coerce.date().optional(),
+        category: z.enum(newsCategories),
         tags: z.array(z.string()).default([]),
         language: z.enum(['en', 'fr']),
         translationKey: z.string().min(1),

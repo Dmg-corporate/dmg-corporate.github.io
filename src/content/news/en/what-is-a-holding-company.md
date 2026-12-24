@@ -2,6 +2,7 @@
 title: "What is a holding company?"
 description: "The role of a holding company, the difference between a stake, a subsidiary and a parent company, and what OHADA law says. A simple explanation."
 date: 2026-12-22
+category: finance
 tags: ["Holding", "Guide"]
 language: en
 translationKey: holding-definition

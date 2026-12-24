@@ -1,0 +1,10 @@
+---
+import NewsIndex from '../../../../components/pages/NewsIndex.astro';
+import { categoryStaticPaths } from '../../../../utils/content';
+
+export const getStaticPaths = () => categoryStaticPaths('fr');
+
+const { category } = Astro.props;
+---
+
+<NewsIndex lang="fr" category={category} />

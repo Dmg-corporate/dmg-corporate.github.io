@@ -87,8 +87,9 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } },
       // La page 404 et la redirection racine (noindex) n'ont pas leur place dans le sitemap.
+      // Les pages de catégorie des actualités sont noindex (NewsIndex.astro).
       // Une section pas encore ouverte (actualités, voir src/i18n/nav.ts) est noindex : absente aussi.
-      filter: (page) => new URL(page).pathname !== `${BASE}/` && !page.endsWith('/404/') && (isReady('news/') || !page.includes('/news/')),
+      filter: (page) => new URL(page).pathname !== `${BASE}/` && !page.endsWith('/404/') && !page.includes('/news/category/') && (isReady('news/') || !page.includes('/news/')),
       // Date de dernière mise à jour des actualités (frontmatter), rien pour les autres pages.
       serialize: (item) => {
         const lastmod = newsLastmod(new URL(item.url).pathname);

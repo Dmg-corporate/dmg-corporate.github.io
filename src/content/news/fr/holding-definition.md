@@ -2,6 +2,7 @@
 title: "Qu'est-ce qu'une holding ?"
 description: "Le rôle d'une holding, la différence entre participation, filiale et société mère, et ce que dit le droit OHADA. Une explication simple."
 date: 2026-12-22
+category: finance
 tags: ["Holding", "Guide"]
 language: fr
 translationKey: holding-definition

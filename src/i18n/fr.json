@@ -175,5 +175,12 @@
   "partners.visit": "Voir le site",
   "partners.link": "Voir les partenaires",
   "partners.why.title": "Construire un partenariat",
-  "partners.why.text": "Capital, compétences, technologie ou réseau : chaque partenariat commence par un objectif commun. Présentez-nous votre entreprise ou votre projet."
+  "partners.why.text": "Capital, compétences, technologie ou réseau : chaque partenariat commence par un objectif commun. Présentez-nous votre entreprise ou votre projet.",
+  "news.categories": "Catégories d'actualités",
+  "news.category.all": "Toutes",
+  "news.category.group": "Le groupe",
+  "news.category.finance": "Bourse et investissement",
+  "news.category.world": "Économie mondiale",
+  "news.category.tech": "Technologie et IA",
+  "news.category.impact": "Éducation et société"
 }

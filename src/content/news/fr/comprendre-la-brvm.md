@@ -2,6 +2,7 @@
 title: "Comprendre la BRVM, la bourse commune à huit pays"
 description: "Ce qu'est la BRVM, les pays qu'elle réunit, ce qu'on y échange et le rôle des SGI, les intermédiaires par lesquels passent les ordres."
 date: 2026-12-23
+category: finance
 tags: ["BRVM", "Guide"]
 language: fr
 translationKey: brvm-guide
