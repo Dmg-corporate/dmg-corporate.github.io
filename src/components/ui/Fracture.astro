@@ -10,7 +10,7 @@ const { lang, photo, size = 'page', focus = 'center' } = Astro.props;
 ---
 
 <div class:list={['fracture', `fracture-${size}`]}>
-  <Image src={photos[photo].src} alt={photos[photo].alt[lang]} widths={[640, 960, 1400, 1920]} sizes="(min-width: 768px) 56vw, 100vw" quality={72} format="webp" loading="eager" fetchpriority="high" class:list={['fracture-img', `focus-${focus}`]} />
+  <Image src={photos[photo].src} alt={photos[photo].alt[lang]} widths={[640, 960, 1400, 1920]} sizes="(min-width: 768px) 62vw, 100vw" quality={72} format="webp" loading="eager" fetchpriority="high" class:list={['fracture-img', `focus-${focus}`]} />
   <div class="fracture-ice" aria-hidden="true"></div>
   <div class="fracture-panel" aria-hidden="true"></div>
   <svg class="fracture-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="54,0 57,27 51,50 57,73 54,100" vector-effect="non-scaling-stroke" /></svg>
