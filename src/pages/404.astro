@@ -1,0 +1,25 @@
+---
+// GitHub Pages ne sert qu'un seul /404.html : page bilingue, hors index.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import { useTranslations, localizedPath, languages } from '../i18n/utils';
+
+const lang = 'en';
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={`${t('notfound.title')} | 404`} description={t('notfound.text')} lang={lang} noindex>
+  <section class="mx-auto max-w-3xl px-6 py-24 text-center">
+    <p class="text-sm text-muted">404</p>
+    <h1 class="mt-3 text-4xl"><span lang="en">Page not found</span> · <span lang="fr">Page introuvable</span></h1>
+    <p class="mt-4 text-muted">
+      <span lang="en">{useTranslations('en')('notfound.text')}</span><br />
+      <span lang="fr">{useTranslations('fr')('notfound.text')}</span>
+    </p>
+    <div class="mt-8 flex justify-center gap-4">
+      {languages.map((code) => (
+        <span lang={code}><Button href={localizedPath(code)}>{useTranslations(code)('notfound.back')}</Button></span>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,49 @@
+name: Deploy to GitHub Pages
+
+on:
+  # À chaque push sur la branche principale
+  push:
+    branches: [main]
+  # Lancement manuel depuis l'onglet Actions
+  workflow_dispatch:
+
+# Droits minimaux par défaut ; le job `deploy` demande ceux de publication.
+permissions:
+  contents: read
+
+# Un seul déploiement à la fois
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install, build and upload the site
+        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
+        with:
+          node-version: 24
+        env:
+          # URL publique du formulaire de contact (Formspree ou Web3Forms), lue au build.
+          # Variable de dépôt (Settings > Secrets and variables > Actions > Variables), pas un secret.
+          # Absente ou vide : le formulaire reste masqué.
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+          # Clé publique Web3Forms (variable de dépôt) : elle suffit à afficher le formulaire.
+          PUBLIC_WEB3FORMS_KEY: ${{ vars.PUBLIC_WEB3FORMS_KEY }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

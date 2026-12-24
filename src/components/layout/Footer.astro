@@ -1,0 +1,31 @@
+---
+import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
+import { pageLinks } from '../../i18n/nav';
+import { SITE_NAME } from '../../utils/site';
+import Logo from '../ui/Logo.astro';
+import MotionToggle from './MotionToggle.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const legalLinks = pageLinks.filter((link) => link.area === 'footer' && link.ready);
+const year = new Date().getFullYear();
+---
+
+<footer class="night">
+  <div class="wrap flex flex-wrap items-end justify-between gap-8 py-12 text-sm">
+    <div>
+      <Logo />
+      <p class="mt-5 max-w-md text-muted">{t('site.description')}</p>
+      <p class="mt-4 text-muted">© {year} {SITE_NAME}. {t('footer.rights')}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+      <nav aria-label={t('footer.legal')}>
+        <ul class="flex flex-wrap gap-x-6">
+          {legalLinks.map((link) => <li><a href={localizedPath(lang, link.path)} class="inline-block py-3 text-muted transition hover:text-ink">{t(link.label)}</a></li>)}
+        </ul>
+      </nav>
+      <MotionToggle lang={lang} />
+    </div>
+  </div>
+</footer>

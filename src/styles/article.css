@@ -1,0 +1,76 @@
+/* Mise en page des articles : colonne étroite de 65 à 75 caractères,
+   trois formats d'image : normale, large (.figure-wide), pleine largeur (.figure-full). */
+.article-page { overflow-x: clip; }
+
+.reading-panel { padding: 1.5rem 1.25rem; border: 1px solid var(--color-line); border-radius: 0.75rem; background: var(--color-surface); }
+@media (min-width: 768px) { .reading-panel { padding: 2.5rem 3rem; } }
+
+.prose-article {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--color-ink);
+}
+.prose-article > * + * { margin-top: 1.25rem; }
+.prose-article h2 {
+  margin-top: 2.75rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  scroll-margin-top: 6rem;
+}
+.prose-article h3 {
+  margin-top: 2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  scroll-margin-top: 6rem;
+}
+.prose-article a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
+.prose-article a:hover { text-decoration-color: var(--color-ink); }
+.prose-article ul, .prose-article ol { padding-left: 1.4rem; }
+.prose-article ul { list-style: disc; }
+.prose-article ol { list-style: decimal; }
+.prose-article li + li { margin-top: 0.4rem; }
+.prose-article blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-line);
+  color: var(--color-muted);
+}
+.prose-article code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.35rem;
+  background: var(--color-surface);
+}
+.prose-article pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.prose-article pre code { padding: 0; background: none; font-size: inherit; }
+
+.prose-article table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.prose-article th, .prose-article td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-line); text-align: left; }
+.prose-article th { color: var(--color-muted); font-weight: 500; }
+.prose-article img { max-width: 100%; height: auto; border-radius: 0.9rem; }
+.prose-article figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--color-muted); }
+
+/* Formats d'image, utilisables en HTML dans le fichier Markdown. */
+.prose-article .figure-wide {
+  width: min(100vw - 2rem, 60rem);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.prose-article .figure-full {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.prose-article .figure-full img { border-radius: 0; }
+.prose-article .figure-pair { display: grid; gap: 1rem; }
+@media (min-width: 768px) {
+  .prose-article .figure-pair { grid-template-columns: 1fr 1fr; }
+}

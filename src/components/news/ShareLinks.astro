@@ -1,0 +1,20 @@
+---
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  url: string;
+}
+
+const { lang, url } = Astro.props;
+const t = useTranslations(lang);
+const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+const link = 'rounded-full border border-line px-4 py-1.5 text-xs text-muted transition hover:text-ink';
+---
+
+<aside aria-label={t('news.share')} class="mt-12">
+  <p class="font-display font-semibold">{t('news.share')}</p>
+  <div class="mt-3 flex flex-wrap gap-3">
+    <a href={linkedin} rel="noopener" class={link}>{t('news.shareLinkedin')}</a>
+  </div>
+</aside>

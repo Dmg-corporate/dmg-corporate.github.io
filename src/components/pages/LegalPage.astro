@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  kind: 'legal' | 'privacy';
+}
+
+const { lang, kind } = Astro.props;
+const t = useTranslations(lang);
+
+interface Section { title: string; paragraphs: string[] }
+
+// PROVISOIRE : les passages « [À COMPLÉTER] » / « [TO BE COMPLETED] » attendent une réponse.
+// La société est en cours de création : ne rien écrire qui laisse croire qu'elle est déjà immatriculée.
+const content: Record<Lang, Record<'legal' | 'privacy', Section[]>> = {
+  fr: {
+    legal: [
+      { title: 'Éditeur du site', paragraphs: [
+        'DMG Corporate, holding en cours de création. La société n\'est pas encore immatriculée.',
+        'Forme juridique : [À COMPLÉTER]',
+        'Pays et adresse du siège : [À COMPLÉTER]',
+        'Numéro d\'immatriculation : [À COMPLÉTER après la création]',
+        'Responsable de la publication : [À COMPLÉTER]',
+        'Contact : voir la page Contact.',
+      ] },
+      { title: 'Hébergement', paragraphs: [
+        'Hébergeur : [À COMPLÉTER, GitHub Pages (GitHub, Inc.) est prévu]',
+      ] },
+      { title: 'Propriété intellectuelle', paragraphs: [
+        'Les textes, les logos et les images de ce site ne peuvent pas être réutilisés sans autorisation.',
+      ] },
+    ],
+    privacy: [
+      { title: 'Responsable', paragraphs: [
+        'DMG Corporate, holding en cours de création. Personne responsable : [À COMPLÉTER]. Contact : voir la page Contact.',
+      ] },
+      { title: 'Données collectées', paragraphs: [
+        'Quand le formulaire de contact sera actif : votre nom, votre adresse e-mail et votre message, uniquement pour répondre à votre demande. Service de formulaire utilisé : [À COMPLÉTER]',
+      ] },
+      { title: 'Cookies et mesure d\'audience', paragraphs: [
+        'Ce site n\'utilise ni cookie, ni outil de mesure d\'audience. Vos choix d\'affichage (mode clair ou sombre, réduction des animations) sont enregistrés dans votre navigateur (stockage local) : ils ne sont jamais envoyés ailleurs.',
+        'L\'hébergeur peut enregistrer des journaux techniques (adresse IP, page demandée) pour assurer le service.',
+      ] },
+      { title: 'Durée de conservation', paragraphs: [
+        'Messages reçus par le formulaire : [À COMPLÉTER]',
+      ] },
+      { title: 'Vos droits', paragraphs: [
+        'Vous pouvez demander l\'accès, la rectification ou la suppression de vos données par la page Contact. Loi applicable et autorité de contrôle : [À COMPLÉTER selon le pays]',
+      ] },
+    ],
+  },
+  en: {
+    legal: [
+      { title: 'Site publisher', paragraphs: [
+        'DMG Corporate, a holding company being created. The company is not registered yet.',
+        'Legal form: [TO BE COMPLETED]',
+        'Country and registered address: [TO BE COMPLETED]',
+        'Registration number: [TO BE COMPLETED once the company exists]',
+        'Person responsible for publication: [TO BE COMPLETED]',
+        'Contact: see the Contact page.',
+      ] },
+      { title: 'Hosting', paragraphs: [
+        'Host: [TO BE COMPLETED, GitHub Pages (GitHub, Inc.) is planned]',
+      ] },
+      { title: 'Intellectual property', paragraphs: [
+        'The texts, logos and images of this site may not be reused without permission.',
+      ] },
+    ],
+    privacy: [
+      { title: 'Controller', paragraphs: [
+        'DMG Corporate, a holding company being created. Person responsible: [TO BE COMPLETED]. Contact: see the Contact page.',
+      ] },
+      { title: 'Data collected', paragraphs: [
+        'Once the contact form is active: your name, email address and message, only to answer your request. Form service used: [TO BE COMPLETED]',
+      ] },
+      { title: 'Cookies and analytics', paragraphs: [
+        'This site uses no cookies and no analytics tool. Your display choices (light or dark mode, reduced motion) are saved in your browser (local storage) and are never sent anywhere.',
+        'The host may keep technical logs (IP address, requested page) to run the service.',
+      ] },
+      { title: 'Retention', paragraphs: [
+        'Messages received through the form: [TO BE COMPLETED]',
+      ] },
+      { title: 'Your rights', paragraphs: [
+        'You can ask for access, correction or deletion of your data through the Contact page. Applicable law and supervisory authority: [TO BE COMPLETED depending on the country]',
+      ] },
+    ],
+  },
+};
+
+const sections = content[lang][kind];
+const path = kind === 'legal' ? 'legal/' : 'privacy/';
+---
+
+<BaseLayout title={t(`${kind}.title`)} description={t(`${kind}.description`)} lang={lang} path={path} breadcrumbs={[{ name: t(`nav.${kind}`), path }]}>
+  <section class="mx-auto max-w-3xl px-6 pt-20 pb-24" aria-labelledby="legal-title">
+    <h1 id="legal-title" class="text-4xl font-semibold md:text-5xl">{t(`${kind}.heading`)}</h1>
+    {sections.map((section) => (
+      <section class="mt-10">
+        <h2 class="text-2xl font-semibold">{section.title}</h2>
+        {section.paragraphs.map((paragraph) => <p class="mt-3 text-muted">{paragraph}</p>)}
+      </section>
+    ))}
+  </section>
+</BaseLayout>

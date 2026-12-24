@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CallToAction from '../ui/CallToAction.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import Photo from '../ui/Photo.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const blocks = [
+  { id: 'invest', photo: 'city' },
+  { id: 'partner', photo: 'encounter' },
+  { id: 'stake', photo: 'conversation' },
+] as const;
+---
+
+<BaseLayout title={t('investments.title')} description={t('investments.description')} lang={lang} path="investments/" breadcrumbs={[{ name: t('nav.investments'), path: 'investments/' }]}>
+  <PageHeader lang={lang} photo="discussion" focus="left" id="investments-title" title={t('investments.heading')} intro={t('investments.intro')} />
+
+  <div class="wrap grid gap-20 py-20 md:gap-28 md:py-28">
+    {blocks.map(({ id, photo }, index) => (
+      <section class="grid items-center gap-8 md:grid-cols-2 lg:gap-20" aria-labelledby={`investments-${id}`}>
+        <Photo lang={lang} photo={photo} class={`h-64 md:h-96 ${index % 2 === 1 ? 'md:order-2' : ''}`} />
+        <div>
+          <h2 id={`investments-${id}`} class="text-3xl md:text-4xl">{t(`investments.${id}.title`)}</h2>
+          <p class="mt-4 max-w-prose text-lg text-muted">{t(`investments.${id}.text`)}</p>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="wrap pb-20 md:pb-28" aria-labelledby="investments-list">
+    <h2 id="investments-list" class="text-3xl md:text-4xl">{t('investments.list.title')}</h2>
+    <p class="mt-4 text-lg text-muted">{t('investments.list.text')}</p>
+  </section>
+
+  <CallToAction lang={lang} />
+</BaseLayout>

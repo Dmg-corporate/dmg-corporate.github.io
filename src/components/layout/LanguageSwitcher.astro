@@ -1,0 +1,42 @@
+---
+import { languages, useTranslations, localizedPath, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Chemin de la page sous /{lang}/ ; la même page est visée dans l'autre langue. */
+  path?: string;
+  /** Chemin de chaque traduction qui existe. Sans traduction, on renvoie vers l'index de la section. */
+  alternates?: Partial<Record<Lang, string>>;
+}
+
+const { lang, path = '', alternates } = Astro.props;
+const t = useTranslations(lang);
+const labels: Record<Lang, string> = { en: 'EN', fr: 'FR' };
+const names: Record<Lang, string> = { en: t('a11y.langEn'), fr: t('a11y.langFr') };
+
+// Section d'une page : « news/mon-article/ » -> « news/ ».
+const section = path.includes('/') ? `${path.split('/')[0]}/` : path;
+const target = (code: Lang): string => (alternates ? (alternates[code] ?? section) : path);
+---
+
+<nav aria-label={t('a11y.language')}>
+  <ul class="flex items-center gap-1 text-sm">
+    {languages.map((code) => (
+      <li>
+        <a
+          href={localizedPath(code, target(code))}
+          hreflang={code}
+          lang={code}
+          aria-label={names[code]}
+          aria-current={code === lang ? 'true' : undefined}
+          class:list={[
+            'rounded-full px-3 py-1 transition',
+            code === lang ? 'bg-ink text-bg' : 'text-muted hover:text-ink',
+          ]}
+        >
+          {labels[code]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

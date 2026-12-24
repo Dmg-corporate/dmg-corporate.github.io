@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../ui/Button.astro';
+import ContactForm from '../ui/ContactForm.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { contact } from '../../utils/site';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('contact.title')} description={t('contact.description')} lang={lang} path="contact/" breadcrumbs={[{ name: t('nav.contact'), path: 'contact/' }]}>
+  <PageHeader lang={lang} photo="call" id="contact-title" title={t('contact.heading')} intro={t('contact.intro')} />
+  <div class="wrap py-16 md:py-24">
+    {(contact.email || contact.whatsapp) && (
+      <div class="mb-10 flex flex-wrap gap-3">
+        {contact.email && <Button href={`mailto:${contact.email}`}>{t('contact.email')}</Button>}
+        {contact.whatsapp && <Button href={`https://wa.me/${contact.whatsapp}`}>{t('contact.whatsapp')}</Button>}
+      </div>
+    )}
+    <div class="max-w-3xl"><ContactForm lang={lang} /></div>
+  </div>
+</BaseLayout>

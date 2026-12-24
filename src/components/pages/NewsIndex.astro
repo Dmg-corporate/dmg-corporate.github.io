@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../news/ArticleCard.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { isReady } from '../../i18n/nav';
+import { getNews } from '../../utils/content';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const entries = await getNews(lang);
+---
+
+<BaseLayout title={t('news.title')} description={t('news.description')} lang={lang} path="news/" noindex={!isReady('news/')} breadcrumbs={[{ name: t('nav.news'), path: 'news/' }]}>
+  <PageHeader lang={lang} photo="reading" id="news-title" title={t('news.heading')} intro={t('news.intro')} />
+  <div class="wrap pt-6 pb-24">
+    {entries.length > 0 ? (
+      <div class="mt-10 grid gap-6 min-[560px]:grid-cols-2">
+        {entries.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
+      </div>
+    ) : (
+      <p class="card mt-10 p-8 text-muted">{t('news.empty')}</p>
+    )}
+  </div>
+</BaseLayout>

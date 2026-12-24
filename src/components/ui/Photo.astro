@@ -1,0 +1,11 @@
+---
+// Photo d'illustration dans le corps d'une page.
+import { Image } from 'astro:assets';
+import { photos, type PhotoId } from '../../data/photos';
+import type { Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang; photo: PhotoId; class?: string }
+const { lang, photo, class: className } = Astro.props;
+---
+
+<Image src={photos[photo].src} alt={photos[photo].alt[lang]} widths={[480, 800, 1200]} sizes="(min-width: 768px) 50vw, 100vw" quality={70} format="webp" loading="lazy" class:list={['w-full object-cover', className]} />

@@ -1,0 +1,17 @@
+---
+// Les quatre missions, reprises sur l'accueil et sur la page « Le groupe ».
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+const missions = ['finance', 'invest', 'ai', 'social'] as const;
+---
+
+<ul class="mt-6" role="list">
+  {missions.map((id) => (
+    <li class="grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+      <h3 class="text-3xl text-ice">{t(`mission.${id}.title`)}</h3>
+      <p class="text-muted">{t(`mission.${id}.text`)}</p>
+    </li>
+  ))}
+</ul>

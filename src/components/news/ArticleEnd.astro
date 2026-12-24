@@ -1,0 +1,32 @@
+---
+// Autres actualités, les plus récentes d'abord.
+import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
+import { getNews, entrySlug, type NewsEntry } from '../../utils/content';
+
+interface Props {
+  entry: NewsEntry;
+  lang: Lang;
+}
+
+const RELATED_COUNT = 3;
+
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const related = (await getNews(lang)).filter((other) => other.id !== entry.id).slice(0, RELATED_COUNT);
+---
+
+{related.length > 0 && (
+  <section class="mt-12" aria-labelledby="article-related">
+    <h2 id="article-related" class="text-2xl font-semibold">{t('news.related.heading')}</h2>
+    <ul class="mt-4 space-y-3" role="list">
+      {related.map((other) => (
+        <li class="card relative p-5">
+          <h3 class="text-lg font-semibold">
+            <a href={localizedPath(lang, `news/${entrySlug(other.id)}/`)} class="after:absolute after:inset-0">{other.data.title}</a>
+          </h3>
+          <p class="mt-2 text-sm text-muted">{other.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

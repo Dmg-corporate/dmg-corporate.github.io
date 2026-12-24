@@ -1,0 +1,10 @@
+---
+import NewsPost from '../../../components/pages/NewsPost.astro';
+import { newsStaticPaths } from '../../../utils/content';
+
+export const getStaticPaths = () => newsStaticPaths('en');
+
+const { entry } = Astro.props;
+---
+
+<NewsPost entry={entry} lang="en" />

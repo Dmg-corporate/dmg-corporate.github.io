@@ -1,0 +1,24 @@
+---
+interface Props {
+  href: string;
+  /** primary = bleu glace, action principale ; secondary = contour. */
+  variant?: 'primary' | 'secondary';
+}
+
+const { href, variant = 'secondary' } = Astro.props;
+
+const styles = {
+  primary: 'bg-ice text-bg hover:bg-ink',
+  secondary: 'border border-ink/40 text-ink hover:bg-ink hover:text-bg',
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-semibold transition',
+    styles[variant],
+  ]}
+>
+  <slot />
+</a>

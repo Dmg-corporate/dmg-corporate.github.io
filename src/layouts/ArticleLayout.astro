@@ -1,0 +1,98 @@
+---
+import '../styles/article.css';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import TableOfContents from '../components/news/TableOfContents.astro';
+import ShareLinks from '../components/news/ShareLinks.astro';
+import CallToAction from '../components/ui/CallToAction.astro';
+import Tag from '../components/ui/Tag.astro';
+import { useTranslations, localizedPath, localizedUrl, type Lang } from '../i18n/utils';
+import { formatDate, isoDate } from '../utils/dates';
+import { SITE_NAME } from '../utils/site';
+import { ogImageFor, newsArticleNode } from '../utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  /** Chemin sous /{lang}/, par exemple news/mon-article/. */
+  path: string;
+  alternates: Partial<Record<Lang, string>>;
+  date: Date;
+  updated?: Date;
+  readingMinutes: number;
+  tags: string[];
+  headings: { depth: number; slug: string; text: string }[];
+  image?: ImageMetadata;
+  imageAlt?: string;
+  draft?: boolean;
+  /** Section pas encore ouverte (voir i18n/nav.ts) : noindex, follow. */
+  noindex?: boolean;
+  /** Page de la liste vers laquelle revenir et libellé du retour. */
+  backPath: string;
+  backLabel: string;
+}
+
+const props = Astro.props;
+const { lang, title, date, updated, tags, headings, image, imageAlt, draft, noindex } = props;
+const t = useTranslations(lang);
+const showUpdated = updated && isoDate(updated) !== isoDate(date);
+const ogImage = await ogImageFor(image, imageAlt);
+const schema = [newsArticleNode({ lang, path: props.path, title, description: props.description, date, updated, tags, imageUrl: ogImage?.url })];
+---
+
+<BaseLayout
+  title={`${title} | ${SITE_NAME}`}
+  description={props.description}
+  lang={lang}
+  path={props.path}
+  alternates={props.alternates}
+  draft={draft}
+  noindex={noindex}
+  ogType="article"
+  ogImage={ogImage}
+  article={{ published: date, modified: updated, tags }}
+  schema={schema}
+  breadcrumbs={[{ name: t('nav.news'), path: props.backPath }, { name: title, path: props.path }]}
+>
+  <div class="article-page mx-auto max-w-5xl px-6 pt-12 pb-10">
+    <a href={localizedPath(lang, props.backPath)} class="inline-block text-sm text-muted transition hover:text-ink">← {props.backLabel}</a>
+
+    <!-- Panneau de lecture : le texte de l'article reste lisible. -->
+    <div class="reading-panel mx-auto mt-6 max-w-[calc(68ch+6rem)]">
+    <header class="mx-auto max-w-[68ch]">
+      {draft && <p class="mb-3 text-xs text-ice">{t('draft.badge')}</p>}
+      <h1 class="text-4xl font-semibold text-balance md:text-5xl">{title}</h1>
+      <p class="mt-4 text-sm text-muted">
+        {t('news.published')} <time datetime={isoDate(date)}>{formatDate(date, lang)}</time>
+        {showUpdated && updated && (<span> · {t('news.updated')} <time datetime={isoDate(updated)}>{formatDate(updated, lang)}</time></span>)}
+        · {props.readingMinutes} {t('news.minutes')}
+      </p>
+      {tags.length > 0 && (
+        <ul class="mt-4 flex flex-wrap gap-2">{tags.map((tag) => <li><Tag>{tag}</Tag></li>)}</ul>
+      )}
+    </header>
+
+    {image && (
+      <figure class="mx-auto mt-10 max-w-[68ch]">
+        <Image src={image} alt={imageAlt ?? ''} widths={[480, 768, 1100]} sizes="(min-width: 768px) 68ch, 100vw" class="rounded-2xl" />
+      </figure>
+    )}
+
+    <div class="mx-auto mt-10 max-w-[68ch]">
+      <TableOfContents headings={headings} lang={lang} />
+    </div>
+
+    <article class="prose-article mx-auto mt-10 max-w-[68ch]">
+      <slot />
+    </article>
+
+    <div class="mx-auto max-w-[68ch]">
+      <ShareLinks lang={lang} url={localizedUrl(lang, props.path)} />
+      <slot name="after" />
+    </div>
+    </div>
+  </div>
+  <CallToAction lang={lang} />
+</BaseLayout>

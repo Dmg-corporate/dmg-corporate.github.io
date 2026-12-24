@@ -1,0 +1,117 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import SEO, { type ArticleMeta, type OgImage } from '../components/seo/SEO.astro';
+import { useTranslations, localizedPath, type Lang } from '../i18n/utils';
+import { absoluteUrl, breadcrumbNode, fitDescription, fitTitle, organizationNode, websiteNode, type Crumb } from '../utils/seo';
+import { SITE_NAME } from '../utils/site';
+import { createHash } from 'node:crypto';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  /** Chemin sous /{lang}/. Absent = page sans équivalent par langue (404) : pas de hreflang. */
+  path?: string;
+  /** Traductions qui existent (pages de contenu). Par défaut : le même chemin dans les deux langues. */
+  alternates?: Partial<Record<Lang, string>>;
+  noindex?: boolean;
+  /** Brouillon (visible seulement en dev) : noindex. */
+  draft?: boolean;
+  ogType?: 'website' | 'article';
+  /** Image d'aperçu propre à la page ; sinon l'image par défaut du site. */
+  ogImage?: OgImage;
+  article?: ArticleMeta;
+  /** Fil d'Ariane sans l'accueil (ajouté automatiquement). */
+  breadcrumbs?: Crumb[];
+  /** Nœuds JSON-LD propres à la page (actualité, etc.). */
+  schema?: Record<string, unknown>[];
+}
+
+const { title: rawTitle, description: rawDescription, lang, path, alternates, noindex = false, draft = false, ogType, ogImage, article, breadcrumbs = [], schema = [] } = Astro.props;
+const title = fitTitle(rawTitle);
+const description = fitDescription(rawDescription);
+const hreflangAlternates = alternates ?? (path === undefined ? undefined : { en: path, fr: path });
+const t = useTranslations(lang);
+const canonical = path === undefined ? undefined : new URL(localizedPath(lang, path), Astro.site);
+// Image d'aperçu par défaut : logo horizontal (scripts/make-og-default.mjs).
+const defaultOgImage: OgImage = {
+  url: absoluteUrl(`${import.meta.env.BASE_URL}og/default.png`),
+  alt: `${SITE_NAME}, ${t('site.role')}`,
+};
+// Script en ligne lu avant l'affichage (évite un flash) : choix enregistré, sinon préférence du système.
+// Son hash est calculé ici et déclaré à la CSP, donc le texte ne peut pas diverger du hash.
+// `data-js` sur <html> : le menu mobile est replié dès le premier affichage (voir le <style> en bas) ;
+// sinon il s'affichait déplié puis se repliait quand le script de Header.astro arrivait, ce qui décalait
+// toute la page (CLS ~0,38 sur mobile). Sans JavaScript, l'attribut n'existe pas et le menu reste déplié.
+const motionScript = `(function () {
+  document.documentElement.setAttribute('data-js', '');
+  var stored = null;
+  try { stored = localStorage.getItem('motion'); } catch (e) {}
+  var theme = null;
+  try { theme = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.dataset.theme =
+    theme === 'dark' || theme === 'light' ? theme : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var system = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.dataset.motion =
+    stored === 'reduced' || stored === 'full' ? stored : system ? 'reduced' : 'full';
+})();`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(motionScript).digest('base64')}`);
+const crumbs: Crumb[] = [{ name: t('nav.home'), path: '' }, ...breadcrumbs];
+const graph = noindex || draft
+  ? []
+  : [
+      websiteNode(lang),
+      organizationNode(),
+      ...(breadcrumbs.length > 0 ? [breadcrumbNode(lang, crumbs)] : []),
+      ...schema,
+    ];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <SEO
+      title={title}
+      description={description}
+      lang={lang}
+      canonical={canonical}
+      alternates={hreflangAlternates}
+      noindex={noindex || draft}
+      ogType={ogType}
+      ogImage={ogImage ?? defaultOgImage}
+      article={article}
+      graph={graph}
+    />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f9fc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1928" />
+    <link rel="manifest" href={`${import.meta.env.BASE_URL}app/${lang}.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}icons/apple-touch-icon.png`} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+
+    <script is:inline set:html={motionScript} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{t('a11y.skip')}</a>
+    <Header lang={lang} path={path ?? ''} alternates={alternates} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
+
+<style is:global>
+  /* Même comportement que les règles `[data-js]` de Header.astro (qui n'agissent qu'après le script du
+     composant), mais posé dès le <head> via <html data-js> : évite le décalage de mise en page. */
+  @media (max-width: 1023.98px) {
+    html[data-js] .menu-button { display: inline-flex; }
+    html[data-js] .menu-panel:not([data-open]) { display: none; }
+  }
+</style>

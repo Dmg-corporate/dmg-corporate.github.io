@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CallToAction from '../ui/CallToAction.astro';
+import EntitySymbol from '../ui/EntitySymbol.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import Photo from '../ui/Photo.astro';
+import { entities } from '../../data/entities';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const illustration = { corporate: 'handshake', ai: 'laptop', fondation: 'teacher' } as const;
+---
+
+<BaseLayout title={t('entities.title')} description={t('entities.description')} lang={lang} path="entities/" breadcrumbs={[{ name: t('nav.entities'), path: 'entities/' }]}>
+  <PageHeader lang={lang} photo="conversation" focus="right" id="entities-title" title={t('entities.heading')} intro={t('entities.intro')} />
+
+  <div class="wrap grid gap-20 py-20 md:gap-28 md:py-28">
+    {entities.map(({ id }, index) => (
+      <section id={id} class="grid items-center gap-8 md:grid-cols-2 lg:gap-20" aria-labelledby={`entity-${id}`}>
+        <Photo lang={lang} photo={illustration[id]} class={`h-72 md:h-[26rem] ${index % 2 === 1 ? 'md:order-2' : ''}`} />
+        <div>
+          <EntitySymbol id={id} size={96} />
+          <h2 id={`entity-${id}`} class="mt-5 text-4xl">{t(`entities.${id}.name`)}</h2>
+          <p class="mt-2 text-lg text-ice">{t(`entities.${id}.role`)}</p>
+          <p class="mt-4 max-w-prose text-muted">{t(`entities.${id}.text`)}</p>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <CallToAction lang={lang} />
+</BaseLayout>

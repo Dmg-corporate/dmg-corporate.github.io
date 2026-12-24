@@ -1,0 +1,42 @@
+---
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!-- Bouton visible pour réduire les animations (accessibilité). -->
+<button
+  type="button"
+  data-motion-toggle
+  aria-pressed="false"
+  class="rounded-full border border-line px-3 py-1 text-xs text-muted transition hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
+>
+  {t('motion.label')}
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+
+  function render() {
+    button?.setAttribute('aria-pressed', String(root.dataset.motion === 'reduced'));
+  }
+
+  button?.addEventListener('click', () => {
+    const next = root.dataset.motion === 'reduced' ? 'full' : 'reduced';
+    root.dataset.motion = next;
+    try {
+      localStorage.setItem('motion', next);
+    } catch {
+      /* stockage indisponible : le choix vaut pour cette page seulement */
+    }
+    render();
+  });
+
+  render();
+</script>

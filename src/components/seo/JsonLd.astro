@@ -1,0 +1,12 @@
+---
+import { toJsonLd } from '../../utils/seo';
+
+interface Props {
+  /** Nœuds JSON-LD de la page, regroupés dans un seul @graph. */
+  nodes: Record<string, unknown>[];
+}
+
+const { nodes } = Astro.props;
+---
+
+{nodes.length > 0 && <script type="application/ld+json" set:html={toJsonLd({ '@context': 'https://schema.org', '@graph': nodes })} />}

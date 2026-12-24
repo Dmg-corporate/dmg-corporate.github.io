@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import ArticleEnd from '../news/ArticleEnd.astro';
+import { isReady } from '../../i18n/nav';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { entrySlug, getAlternates, type NewsEntry } from '../../utils/content';
+import { readingTime } from '../../utils/reading-time';
+
+interface Props {
+  entry: NewsEntry;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const { Content, headings } = await render(entry);
+const alternates = await getAlternates(entry);
+const { title, description, date, updated, tags, image, imageAlt, draft } = entry.data;
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  lang={lang}
+  path={`news/${entrySlug(entry.id)}/`}
+  alternates={alternates}
+  date={date}
+  updated={updated}
+  readingMinutes={readingTime(entry.body ?? '')}
+  tags={tags}
+  headings={headings}
+  image={image}
+  imageAlt={imageAlt}
+  draft={draft}
+  noindex={!isReady('news/')}
+  backPath="news/"
+  backLabel={t('news.back')}
+>
+  <Content />
+  <ArticleEnd slot="after" entry={entry} lang={lang} />
+</ArticleLayout>

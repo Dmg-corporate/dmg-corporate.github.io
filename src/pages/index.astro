@@ -1,0 +1,62 @@
+---
+// Redirection racine vers la langue du visiteur. GitHub Pages ne permet pas de 301 :
+// page statique avec meta refresh (anglais par défaut) + petit script qui choisit le français
+// si le navigateur est en français. Les liens visibles restent en HTML.
+import '../styles/global.css';
+import { createHash } from 'node:crypto';
+import { localizedPath, localizedUrl, useTranslations } from '../i18n/utils';
+import { SITE_NAME } from '../utils/site';
+import JsonLd from '../components/seo/JsonLd.astro';
+import Logo from '../components/ui/Logo.astro';
+import { absoluteUrl, organizationNode, rootSiteNode } from '../utils/seo';
+
+const en = localizedPath('en');
+const fr = localizedPath('fr');
+// Aperçu des partages et des moteurs : la racine renvoie vers l'anglais (canonical), sans noindex.
+// Pas de hreflang ici : il est réservé aux pages canoniques /en/ et /fr/.
+const title = useTranslations('en')('home.title');
+const description = useTranslations('en')('home.description');
+const descriptionFr = useTranslations('fr')('home.description');
+const image = absoluteUrl(`${import.meta.env.BASE_URL}og/default.png`);
+// Hash calculé ici et déclaré à la CSP : le texte ne peut pas diverger du hash.
+const redirectScript = `location.replace((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? ${JSON.stringify(fr)} : ${JSON.stringify(en)});`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(redirectScript).digest('base64')}`);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={localizedUrl('en')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={localizedUrl('en')} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <noscript><meta http-equiv="refresh" content={`0; url=${en}`} /></noscript>
+    <JsonLd nodes={[rootSiteNode(), organizationNode()]} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <script is:inline set:html={redirectScript} />
+  </head>
+  <body class="grid min-h-screen place-items-center px-6">
+    <main class="card p-8 text-center">
+      <Logo />
+      <h1 class="mt-6 text-3xl">{SITE_NAME}</h1>
+      <p class="mt-4 max-w-md text-muted">{description}</p>
+      <p class="mt-4 max-w-md text-muted" lang="fr">{descriptionFr}</p>
+      <p class="mt-6 flex justify-center gap-6">
+        <a href={en} hreflang="en" lang="en" class="underline">English</a>
+        <a href={fr} hreflang="fr" lang="fr" class="underline">Français</a>
+      </p>
+    </main>
+  </body>
+</html>

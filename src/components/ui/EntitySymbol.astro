@@ -1,0 +1,10 @@
+---
+// Losange d'une entité, en version claire et sombre : le CSS affiche celle du mode en cours.
+import { entities, type EntityId } from '../../data/entities';
+interface Props { id: EntityId; size: number }
+const { id, size } = Astro.props;
+const { symbol } = entities.find((entity) => entity.id === id)!;
+---
+
+<img src={symbol.dark.src} width={size} height={size} alt="" loading="lazy" class="only-dark shrink-0" />
+<img src={symbol.light.src} width={size} height={size} alt="" loading="lazy" class="only-light shrink-0" />
