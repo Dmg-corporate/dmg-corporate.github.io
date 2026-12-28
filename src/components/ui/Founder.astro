@@ -14,7 +14,7 @@ const t = useTranslations(lang);
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/profile/*.{jpg,jpeg,png,webp}', { eager: true });
 const photo = Object.values(files)[0]?.default;
 const links = [
-  { label: t('about.founder.portfolio'), href: founder.portfolio },
+  { label: t('about.founder.portfolio'), href: `${founder.portfolio}${lang}/` },
   { label: 'LinkedIn', href: founder.linkedin },
   { label: 'GitHub', href: founder.github },
 ].filter((link) => link.href);

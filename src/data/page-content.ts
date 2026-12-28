@@ -426,7 +426,7 @@ export const pageContent: Record<ContentPage, Record<Lang, PageContent>> = {
       faq: [
         { question: 'Que fait DMG Corporate ?', answer: 'DMG Corporate est une société d’investissement en cours de création. Elle investit dans des projets et des entreprises, noue des partenariats et développe deux entités : DMG Noema et DMG Fondation.' },
         { question: 'Où se trouve DMG Corporate ?', answer: 'DMG Corporate est à Cotonou, au Bénin, dans le quartier Houéyiho.' },
-        { question: 'Qui a fondé DMG Corporate ?', answer: 'DMG Corporate est fondée par Wesley Domingo, entrepreneur au parcours tourné vers le développement et la technologie.' },
+        { question: 'Qui a fondé DMG Corporate ?', answer: 'DMG Corporate est fondée par Wesley Domingo, entrepreneur et développeur, spécialisé en intégration d\'IA.' },
         { question: 'Que signifie DMG ?', answer: 'DMG vient d’un nom de famille. Il se lit aussi « Digital Matrix Guild », l’idée d’un réseau d’entités et de partenaires.' },
       ],
     },
@@ -447,7 +447,7 @@ export const pageContent: Record<ContentPage, Record<Lang, PageContent>> = {
       faq: [
         { question: 'What does DMG Corporate do?', answer: 'DMG Corporate is an investment company being created. It invests in projects and companies, forms partnerships and is developing two entities: DMG Noema and DMG Fondation.' },
         { question: 'Where is DMG Corporate based?', answer: 'DMG Corporate is in Cotonou, Benin, in the Houéyiho district.' },
-        { question: 'Who founded DMG Corporate?', answer: 'DMG Corporate is founded by Wesley Domingo, an entrepreneur with a background in development and technology.' },
+        { question: 'Who founded DMG Corporate?', answer: 'DMG Corporate is founded by Wesley Domingo, an entrepreneur and developer specialising in AI integration.' },
         { question: 'What does DMG stand for?', answer: 'DMG comes from a family name. It also reads as “Digital Matrix Guild”, the idea of a network of entities and partners.' },
       ],
     },

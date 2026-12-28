@@ -24,7 +24,7 @@ export const googleVerification: string = 'KY309M4BqNqL5ep4Mc9OXMX8JgfsDZXdA0enA
 export const founder = {
   name: 'Wesley Domingo',
   portfolio: 'https://wesley-dmg.github.io/',
-  linkedin: 'https://www.linkedin.com/in/wesleydomingo01/',
+  linkedin: 'https://www.linkedin.com/in/wesleydomingo/',
   github: 'https://github.com/Wesley-dmg',
 } as const;
 
