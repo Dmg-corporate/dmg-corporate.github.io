@@ -5,6 +5,7 @@ import { getImage } from 'astro:assets';
 import { defaultLang, languages, localizedUrl, useTranslations, type Lang } from '../i18n/utils';
 import { SITE_NAME, contact, founder, postalAddress } from './site';
 
+import portrait from '../assets/images/profile/wesley-domingo-fondateur-dmg-corporate.jpg';
 import { pageContent, type ContentPage } from '../data/page-content';
 
 export interface Crumb {
@@ -43,7 +44,7 @@ export function organizationNode(): JsonLdNode {
     ...(contact.whatsapp && {
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${contact.whatsapp}`, availableLanguage: [...languages] },
     }),
-    founder: { '@type': 'Person', name: founder.name, url: founder.portfolio, sameAs: [founder.linkedin, founder.github] },
+    founder: { '@type': 'Person', name: founder.name, url: founder.portfolio, image: absoluteUrl(portrait.src), sameAs: [founder.linkedin, founder.github] },
   };
 }
 

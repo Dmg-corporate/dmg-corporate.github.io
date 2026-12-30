@@ -1,18 +1,14 @@
 ---
-// Photo du fondateur : déposer UN fichier dans src/assets/images/profile/ (jpg, png ou webp, portrait, 800 px ou plus).
-// En attendant, un cadre avec le losange tient la place : jamais la photo d'une autre personne.
+// Portrait du fondateur : le bas se glisse sous une forme de la couleur du fond (styles .portrait dans global.css).
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import dark from '../../assets/brand/corporate-sombre.svg';
-import light from '../../assets/brand/corporate-clair.svg';
+import portrait from '../../assets/images/profile/wesley-domingo-fondateur-dmg-corporate.jpg';
 import { founder } from '../../utils/site';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/profile/*.{jpg,jpeg,png,webp}', { eager: true });
-const photo = Object.values(files)[0]?.default;
+const edge = 'M-12 236 L128 322 L152 296 L300 330';
 const links = [
   { label: t('about.founder.portfolio'), href: `${founder.portfolio}${lang}/` },
   { label: 'LinkedIn', href: founder.linkedin },
@@ -20,16 +16,15 @@ const links = [
 ].filter((link) => link.href);
 ---
 
-<section class="wrap grid items-center gap-10 py-20 sm:grid-cols-[15rem_1fr] md:py-28 lg:gap-16" aria-labelledby="about-founder">
-  {photo ? (
-    <Image src={photo} alt={founder.name} width={480} height={600} fit="cover" class="aspect-[4/5] w-60 object-cover" />
-  ) : (
-    <div class="grid aspect-[4/5] w-60 place-content-center justify-items-center gap-4 border border-line bg-surface">
-      <img src={dark.src} width="96" height="96" alt="Logo DMG Corporate" class="only-dark" />
-      <img src={light.src} width="96" height="96" alt="Logo DMG Corporate" class="only-light" />
-      <span class="text-sm text-muted">{t('about.founder.photo')}</span>
-    </div>
-  )}
+<section class="wrap grid items-center gap-10 py-20 sm:grid-cols-[18rem_1fr] md:py-28 lg:gap-16" aria-labelledby="about-founder">
+  <div class="portrait">
+    <Image src={portrait} alt={t('about.founder.photo')} width={576} class="portrait-img" />
+    <svg viewBox="0 0 288 352" class="portrait-edge" aria-hidden="true">
+      <path d={edge} class="portrait-shadow" />
+      <path d={`${edge} L300 380 L-12 380 Z`} class="portrait-mask" />
+      <path d={edge} class="portrait-line" />
+    </svg>
+  </div>
   <div>
     <h2 id="about-founder" class="text-xl text-ice">{t('about.founder.title')}</h2>
     <p class="mt-3 font-display text-4xl md:text-5xl">{founder.name}</p>
